@@ -2,27 +2,29 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Guia Apartamento Sudoeste</title>
-<meta name="claude:search" content="Guia digital de boas-vindas para hóspedes de um apartamento de temporada no Sudoeste, em Brasília. Reúne check-in, Wi-Fi, acesso, uso dos equipamentos, indicações do bairro, passeios pela cidade e contato com o anfitrião. Visual editorial de hotel boutique, em off-white, areia e marrom, com fotografias grandes. Protótipo de house manual, welcome book ou guia do hóspede de Airbnb.">
+<title>Guia do Studio Villa Verde</title>
+<meta name="claude:search" content="Guia digital do hóspede do Studio Villa Verde, no Sudoeste, em Brasília. Reúne chegada e portaria, check-in e check-out, garagem, regras da casa, equipamentos do studio, condomínio, indicações de restaurantes e mercados do bairro, passeios pela cidade, horário do pôr do sol e contato com a anfitriã. Visual editorial em tons terrosos com fotografias reais do studio.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Tudo para a sua estadia no Sudoeste, em Brasília: chegada, apartamento, bairro e cidade.">
-<meta property="og:title" content="Sua estadia começa aqui">
-<meta property="og:description" content="Guia de boas-vindas do apartamento no Sudoeste, em Brasília.">
+<meta name="description" content="Tudo para a sua estadia no Studio Villa Verde, no Sudoeste, em Brasília: chegada, studio, bairro e cidade.">
+<meta property="og:title" content="Boas-vindas ao Studio Villa Verde">
+<meta property="og:description" content="Guia do hóspede do Studio Villa Verde, no Sudoeste, em Brasília.">
 <meta property="og:image" content="https://gebrimmkt.github.io/guia-apartamento-sudoeste/fotos/compartilhar.jpg">
-<meta name="theme-color" content="#605044">
+<meta name="theme-color" content="#6e4a31">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Gilda+Display&display=swap">
+<link rel="preload" as="image" href="fotos/porta.jpg">
 <style>
 :root{
   color-scheme:light;
   --cal:#fbf8f3;      /* off-white */
   --ceu:#f6ecdf;      /* bege do céu da foto do Itamaraty */
-  --areia:#e4d7c5;
-  --porta:#605044;    /* marrom da porta na foto de abertura */
-  --terra:#7a6554;
+  --areia:#e9ddcd;
+  --porta:#6e4a31;    /* a madeira da porta, na sombra */
+  --terra:#7a6150;
   --grafite:#2b2622;
+  --linha:color-mix(in srgb,var(--terra) 28%,transparent);
   --serifa:"Gilda Display","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --texto:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
   --g:max(5.5vw,22px);
@@ -33,7 +35,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topo) + 20px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cal);color:var(--grafite);font:400 1.0625rem/1.6 var(--texto);overflow-x:clip}
 img{display:block;width:100%;height:100%;object-fit:cover}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
 h1,h2,h3{font-family:var(--serifa);font-weight:400;text-wrap:balance}
 h2{font-size:clamp(2.4rem,5.4vw,4.8rem);line-height:1.08;letter-spacing:-.015em}
@@ -43,26 +45,23 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid currentColor;outline-offset:5px}
 [hidden]{display:none!important}
 
-/* ação em texto: é o único "botão" do guia */
+/* ação em texto: o único "botão" do guia */
 .acao{display:inline-block;padding:10px 0;margin:-10px 0;font-size:1rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.36em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);transition:text-decoration-color .2s}
 .acao:hover{text-decoration-color:currentColor}
 
-/* campo demonstrativo: limpo na leitura, marcado quando o destaque está ligado */
-.campo{-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .3s}
-.destacar .campo{background:#d9bf9c;color:var(--grafite);box-shadow:0 0 0 3px #d9bf9c}
-
 .pag{padding-inline:var(--g);max-width:1480px;margin-inline:auto}
 .suave{color:var(--terra)}
+.intro{margin-top:22px;max-width:34em}
 
 /* ---------- topo ---------- */
 .topo{position:sticky;top:0;z-index:10;height:var(--topo);display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:var(--g);background:var(--porta);color:var(--cal);transition:background-color .5s,color .5s}
-.topo.claro{background:var(--cal);color:var(--grafite)}
+.topo.claro{background:var(--cal);color:var(--grafite);box-shadow:0 1px 0 var(--linha)}
 .topo .marca{font-family:var(--serifa);font-size:1.2rem;text-decoration:none;white-space:nowrap}
-.topo nav{display:none;gap:clamp(20px,2.6vw,40px)}
-.topo nav a{font-size:1rem;text-decoration:none;padding:12px 0;text-underline-offset:.4em}
+.topo nav{display:none;gap:clamp(18px,2vw,34px)}
+.topo nav a{font-size:1rem;text-decoration:none;padding:12px 0;text-underline-offset:.4em;white-space:nowrap}
 .topo nav a:hover,.topo nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px}
 .topo .abre{padding:12px 0 12px 20px}
-@media(min-width:900px){.topo nav{display:flex}.topo .abre{display:none}}
+@media(min-width:1120px){.topo nav{display:flex}.topo .abre{display:none}}
 
 /* ---------- índice (celular) ---------- */
 .indice{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;padding:0 var(--g) 32px;background:var(--porta);color:var(--cal);overflow-y:auto}
@@ -70,84 +69,117 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .indice::backdrop{background:var(--porta)}
 .indice .barra{height:var(--topo);flex:none;display:flex;justify-content:space-between;align-items:center;font-family:var(--serifa);font-size:1.25rem}
 .indice .barra button{font:400 1.0625rem var(--texto);padding:12px 0 12px 20px}
-.indice ul{margin-top:clamp(12px,4vh,44px)}
-.indice li a{display:block;padding:11px 0;text-decoration:none}
-.indice li b{display:block;font:400 2rem/1.15 var(--serifa)}
+.indice ul{margin-top:clamp(8px,3vh,36px)}
+.indice li a{display:block;padding:9px 0;text-decoration:none}
+.indice li b{display:block;font:400 1.85rem/1.15 var(--serifa)}
 .indice li span{font-size:1rem;opacity:.78}
-.indice .rapido{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;gap:22px 32px}
+
+/* atalhos para o que mais se procura */
+.rapido{display:flex;flex-wrap:wrap;gap:6px 26px}
+.rapido a{display:inline-block;padding:10px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.36em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.indice .rapido{margin-top:auto;padding-top:26px}
 
 /* ---------- 1. abertura: a página é a porta ---------- */
 .abertura{display:grid;background:var(--porta);color:var(--cal)}
-.vao{position:relative;overflow:hidden;height:56svh;min-height:340px}
-.vao img{object-position:50% 52%}
+.vao{position:relative;overflow:hidden;height:48svh;min-height:300px}
+.vao img{object-position:62% 50%}
 .vao::before,.vao::after{content:"";position:absolute;inset:0 50% 0 0;background:var(--porta);transform:translateX(-101%);animation:abrir-e 2s cubic-bezier(.65,0,.15,1) .25s backwards}
 .vao::after{inset:0 0 0 50%;transform:translateX(101%);animation-name:abrir-d}
 @keyframes abrir-e{from{transform:translateX(-12%)}}
 @keyframes abrir-d{from{transform:translateX(12%)}}
-.abertura .fala{padding:34px var(--g) 52px;display:flex;flex-direction:column;justify-content:flex-end}
-.abertura h1{font-size:clamp(2.75rem,5.3vw,5.4rem);line-height:1.08;letter-spacing:-.015em;max-width:7.5em}
-.abertura .recado{margin-top:clamp(22px,2.6vw,36px);max-width:29em;font-size:1.125rem}
-.abertura .sol{margin-top:clamp(24px,3vw,44px);max-width:26em;color:var(--areia)}
+.abertura .fala{padding:34px var(--g) 44px;display:flex;flex-direction:column;justify-content:flex-end}
+.abertura h1{font-size:clamp(2.6rem,5vw,5rem);line-height:1.08;letter-spacing:-.015em;max-width:8em}
+.abertura blockquote{margin-top:clamp(22px,2.6vw,34px);max-width:30em}
+.abertura blockquote p{font-size:1.0625rem}
+.abertura cite{display:block;margin-top:12px;font-style:normal;color:var(--areia)}
+.abertura .horario{display:flex;gap:clamp(28px,4vw,56px);margin-top:clamp(26px,3vw,40px)}
+.abertura .horario b{display:block;font:400 2.4rem/1.1 var(--serifa);font-variant-numeric:lining-nums}
+.abertura .horario span{font-size:1rem;color:var(--areia)}
+.abertura .rapido{margin-top:clamp(20px,2.4vw,30px)}
+.abertura .sol{margin-top:clamp(18px,2.2vw,28px);max-width:26em;color:var(--areia);font-size:1rem}
 @media(min-width:900px){
-  .abertura{grid-template-columns:minmax(0,56fr) minmax(0,44fr);min-height:calc(100svh - var(--topo))}
-  .vao{height:auto;min-height:620px}
-  .vao img{position:absolute;inset:0;object-position:50% 60%;mask-image:linear-gradient(to right,#000 93%,transparent)}
-  .abertura .fala{padding:60px var(--g) clamp(48px,6vw,88px) clamp(28px,3.4vw,60px)}
+  .abertura{grid-template-columns:minmax(0,52fr) minmax(0,48fr);min-height:calc(100svh - var(--topo))}
+  .vao{height:auto;min-height:640px}
+  .vao img{position:absolute;inset:0;object-position:60% 50%;mask-image:linear-gradient(to right,#000 92%,transparent)}
+  .abertura .fala{padding:56px var(--g) clamp(44px,5vw,80px) clamp(28px,3.4vw,60px)}
 }
 
-/* ---------- 2. a hospedagem ---------- */
-.hospedagem{padding-block:var(--v)}
-.aviso{margin-top:22px;max-width:34em;font-size:1rem}
-.aviso button{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
-.horas{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(20px,4vw,64px);margin-top:clamp(48px,6vw,84px)}
-.horas strong{display:block;font:400 clamp(3.9rem,9.6vw,8.6rem)/1.2 var(--serifa);letter-spacing:-.035em;margin:0 0 8px -.04em;font-variant-numeric:lining-nums}
-.horas p:last-child{max-width:20em}
-.livro{margin-top:clamp(52px,7vw,104px);display:grid;gap:44px}
+/* ---------- 2. o studio ---------- */
+.studio{padding-block:var(--v)}
+.studio .panorama{margin-top:clamp(40px,5vw,72px);aspect-ratio:16/9;overflow:hidden}
+.studio .panorama img{object-position:50% 55%}
+.por-comodo{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:28px}
+.por-comodo .acao{margin:0}
+.comodo{display:grid;gap:26px;scroll-margin-top:calc(var(--topo) + 24px);margin-top:clamp(64px,8vw,136px);align-items:end}
+.por-comodo+.comodo{margin-top:clamp(48px,6vw,96px)}
+.comodo>figure{aspect-ratio:4/3;overflow:hidden}
+.comodo h3{font-size:clamp(2rem,3.6vw,3.2rem);margin-bottom:14px}
+.comodo p{max-width:28em}
+.comodo .detalhe{margin-top:28px;aspect-ratio:3/2;overflow:hidden;max-width:420px}
+@media(min-width:800px){
+  .comodo{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .comodo>figure{grid-column:1/8;aspect-ratio:3/2.15}
+  .comodo>div{grid-column:8/13;padding-left:clamp(10px,3vw,56px)}
+  .comodo:nth-of-type(even)>figure{grid-column:6/13;grid-row:1}
+  .comodo:nth-of-type(even)>div{grid-column:1/6;padding:0 clamp(10px,4vw,72px) 0 0}
+}
+
+/* ---------- 3. informações essenciais ---------- */
+.essencial{background:var(--areia);padding-block:var(--v) 0}
+.horas{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(20px,4vw,64px);margin-top:clamp(44px,5vw,76px)}
+.horas strong{display:block;font:400 clamp(3.9rem,9.6vw,8.6rem)/1.2 var(--serifa);letter-spacing:-.035em;margin:0 0 4px -.04em;font-variant-numeric:lining-nums}
+.flexivel{margin-top:26px;max-width:34em}
+.livro{margin-top:clamp(52px,7vw,96px);display:grid;gap:40px;padding-top:clamp(36px,4vw,56px);border-top:1px solid var(--linha)}
 .livro dt{margin-bottom:10px}
 .livro dd{font-size:clamp(1.3rem,1.75vw,1.6rem);line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 .livro dd+dd{margin-top:10px;font:inherit;letter-spacing:0;max-width:24em}
-.livro .par{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline}
-.livro .par i{font:400 1rem var(--texto)}
-.livro .acao{margin-top:8px}
-.combinados{margin-top:clamp(72px,9vw,140px);background:var(--areia);padding-block:clamp(56px,7vw,112px)}
-.combinados .pag{display:grid;gap:60px}
-.combinados li{padding-block:15px;max-width:31em}
-.combinados h3{margin-bottom:16px}
+.livro .acao{margin-top:6px}
+.livro>div{scroll-margin-top:calc(var(--topo) + 28px)}
+.combinados{margin-top:clamp(64px,8vw,120px);background:var(--cal);padding-block:clamp(56px,7vw,112px)}
+.combinados .pag{display:grid;gap:56px}
+.combinados .pag>div{scroll-margin-top:calc(var(--topo) + 28px)}
+.combinados li{padding-block:14px;max-width:31em;border-bottom:1px solid var(--linha)}
+.combinados li:last-child{border:0}
+.combinados h3{margin-bottom:10px}
 .passos{counter-reset:p}
 .passos li{counter-increment:p;display:grid;grid-template-columns:2.6rem 1fr;align-items:baseline}
 .passos li::before{content:counter(p);font:400 1.6rem/1 var(--serifa);color:var(--terra)}
+.combinados .nota{margin-top:18px;max-width:31em}
 @media(min-width:700px){
   .horas{width:min(100%,62rem)}
-  .livro{grid-template-columns:1.25fr 1fr 1fr;gap:clamp(28px,4vw,72px)}
+  .livro{grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,72px)}
   .combinados .pag{grid-template-columns:1.25fr 1fr;column-gap:clamp(40px,8vw,140px)}
   .combinados .acesso{grid-row:span 2}
 }
 
-/* ---------- 3. o apartamento ---------- */
-.apartamento{padding-block:var(--v)}
-.por-comodo{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:24px}
-.por-comodo .acao{margin:0}
-.comodo{display:grid;gap:30px;scroll-margin-top:calc(var(--topo) + 24px);margin-top:clamp(72px,9vw,150px);align-items:end}
-.apartamento .por-comodo+.comodo{margin-top:clamp(44px,5vw,80px)}
-.comodo figure{aspect-ratio:4/5;overflow:hidden}
-.comodo h3{font-size:clamp(2rem,3.6vw,3.2rem);margin-bottom:14px}
-details{border-bottom:1px solid color-mix(in srgb,var(--terra) 30%,transparent)}
-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding-block:14px;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:13px;height:13px;background:linear-gradient(currentColor,currentColor) 50%/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 50%/1px 100% no-repeat;transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 32px 22px 0;max-width:32em}
-@media(min-width:800px){
-  .comodo{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
-  .comodo figure{grid-column:1/8;aspect-ratio:1/1.08;max-height:calc(100svh - 110px);width:100%}
-  .comodo div{grid-column:8/13;padding-left:clamp(10px,3vw,56px)}
-  .comodo:nth-of-type(even) figure{grid-column:8/13;grid-row:1;aspect-ratio:3/4.2}
-  .comodo:nth-of-type(even) div{grid-column:1/7;padding:0 clamp(10px,4vw,80px) 0 0}
-  .comodo:nth-of-type(3) figure{grid-column:1/7;aspect-ratio:4/5}
-  .comodo:nth-of-type(3) div{grid-column:7/12}
+/* ---------- 4. como usar ---------- */
+.uso{padding-block:var(--v)}
+.grupos{display:grid;gap:44px;margin-top:clamp(44px,5vw,76px)}
+.grupos h3{padding-bottom:12px;border-bottom:1px solid var(--grafite)}
+.grupos li{padding-block:12px;border-bottom:1px solid var(--linha)}
+.bom-saber{margin-top:clamp(40px,4vw,60px);max-width:34em}
+@media(min-width:700px){.grupos{grid-template-columns:repeat(2,1fr);column-gap:clamp(28px,4vw,64px)}}
+@media(min-width:1100px){.grupos{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- 5. condomínio ---------- */
+.condominio{padding-bottom:var(--v)}
+.condominio .fachada{aspect-ratio:16/8;overflow:hidden;max-height:82svh}
+.condominio .fachada img{object-position:50% 70%}
+.condominio .corpo{display:grid;gap:40px;margin-top:clamp(40px,5vw,72px)}
+.condominio dl div{padding-block:16px;border-bottom:1px solid var(--linha)}
+.condominio dl div:first-child{padding-top:0}
+.condominio dt{font:400 1.45rem/1.25 var(--serifa)}
+.condominio dd{margin:4px 0 0;max-width:28em}
+.condominio .fotos{display:grid;gap:24px;margin-top:clamp(48px,6vw,88px)}
+.condominio .fotos figure{aspect-ratio:16/10;overflow:hidden}
+.condominio figcaption{margin-top:12px;font-size:1rem}
+.condominio .fotos div{display:flex;flex-direction:column}
+@media(min-width:760px){
+  .condominio .corpo{grid-template-columns:1fr 1fr;column-gap:clamp(40px,8vw,140px);align-items:start}
+  .condominio .fotos{grid-template-columns:7fr 5fr;column-gap:clamp(20px,2.4vw,36px);align-items:end}
 }
 
-/* ---------- 4. o bairro ---------- */
+/* ---------- 6. o bairro ---------- */
 .bairro{background:var(--areia);padding-block:var(--v)}
 .bairro .abre-secao{display:grid;gap:26px}
 .bairro .abre-secao p{max-width:33em}
@@ -156,32 +188,24 @@ details p{padding:0 32px 22px 0;max-width:32em}
 .atalhos div::-webkit-scrollbar{display:none}
 .atalhos a{flex:none;padding:10px 0;text-decoration:none;text-underline-offset:.4em}
 .atalhos a:hover,.atalhos a[aria-current]{text-decoration:underline;text-decoration-thickness:1px}
-.lugares{display:grid;gap:68px;margin-top:34px}
+.lugares{display:grid;gap:64px;margin-top:34px}
 .categoria{scroll-margin-top:calc(var(--topo) + 78px)}
-.categoria figure{aspect-ratio:4/3;overflow:hidden}
-.categoria h3{margin:22px 0 4px;font-size:clamp(1.9rem,3vw,2.7rem)}
-.lugar{padding-top:18px;display:grid;grid-template-columns:1fr auto;column-gap:24px}
+.categoria h3{font-size:clamp(1.9rem,3vw,2.6rem);padding-bottom:10px;border-bottom:1px solid var(--grafite)}
+.lugar{padding-block:15px;display:grid;grid-template-columns:1fr auto;column-gap:20px;border-bottom:1px solid var(--linha)}
 .lugar b{font-weight:500}
 .lugar p{grid-column:1/-1;margin-top:2px;max-width:30em}
-.lugar .acao{grid-column:2;grid-row:1}
+.lugar .acao{grid-column:2;grid-row:1;align-self:start}
 @media(min-width:760px){
   .bairro .abre-secao{grid-template-columns:1fr 1fr;align-items:end}
-  .lugares{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:clamp(72px,8vw,120px);align-items:start;margin-top:48px}
-  .categoria:nth-child(1){grid-column:1/8}.categoria:nth-child(1) figure{aspect-ratio:3/2}
-  .categoria:nth-child(2){grid-column:9/13;margin-top:clamp(60px,10vw,170px)}.categoria:nth-child(2) figure{aspect-ratio:4/5}
-  .categoria:nth-child(3){grid-column:1/6}.categoria:nth-child(3) figure{aspect-ratio:1}
-  .categoria:nth-child(4){grid-column:6/13;margin-top:clamp(40px,7vw,120px)}.categoria:nth-child(4) figure{aspect-ratio:3/2}
-  .categoria:nth-child(n+5){grid-column:span 4}.categoria:nth-child(n+5) figure{aspect-ratio:4/5}
+  .lugares{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(36px,5vw,80px);row-gap:clamp(64px,7vw,104px);margin-top:48px}
 }
-.uteis{scroll-margin-top:calc(var(--topo) + 78px);margin-top:clamp(80px,9vw,136px);display:grid;gap:48px}
-.uteis h3{font-size:clamp(1.9rem,3vw,2.7rem);margin-bottom:6px}
-.sos{background:var(--porta);color:var(--cal);padding:clamp(28px,3.4vw,52px)}
-.sos dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:18px;margin-top:26px}
+@media(min-width:1180px){.lugares{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sos{scroll-margin-top:calc(var(--topo) + 78px);margin-top:clamp(80px,9vw,136px);background:var(--porta);color:var(--cal);padding:clamp(28px,3.4vw,52px)}
+.sos dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:18px;margin-top:26px;max-width:46rem}
 .sos dt{font-size:1rem}
 .sos dd a{display:block;font:400 clamp(2.5rem,4.8vw,4.4rem)/1.05 var(--serifa);text-decoration:none;font-variant-numeric:lining-nums}
-@media(min-width:760px){.uteis{grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,120px);align-items:start}}
 
-/* ---------- 5. Brasília: o céu da foto é o fundo da página ---------- */
+/* ---------- 7. Brasília: o céu da foto é o fundo da página ---------- */
 .brasilia{background:var(--ceu)}
 .horizonte{position:relative;padding-top:var(--v)}
 .horizonte .pag{position:relative;z-index:1}
@@ -207,34 +231,27 @@ details p{padding:0 32px 22px 0;max-width:32em}
 .poente h3{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.04;max-width:10em}
 .poente p{margin-top:clamp(20px,2.4vw,36px);max-width:24em}
 .poente ul{margin-top:22px;display:grid;gap:14px;justify-items:start}
-.mesas{padding-block:var(--v);display:grid;gap:40px}
-.mesas figure{aspect-ratio:4/3;overflow:hidden}
-.mesas h3{font-size:clamp(2rem,3.6vw,3.2rem);margin-bottom:6px}
-.mesas .lugar{padding-top:24px}
-.mesas .lugar b{font:400 1.45rem/1.25 var(--serifa)}
-@media(min-width:800px){
-  .mesas{grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,120px);align-items:end}
-  .mesas figure{aspect-ratio:4/5}
-}
 
-/* ---------- 6. contato: a porta, outra vez ---------- */
+/* ---------- 8. contato: a porta, outra vez ---------- */
 .contato{display:grid;background:var(--porta);color:var(--cal)}
-.contato figure{height:60svh;overflow:hidden}
-.contato img{object-position:60% 82%}
+.contato figure{height:52svh;overflow:hidden}
 .contato .fala{padding:52px var(--g) 64px;display:flex;flex-direction:column;justify-content:center}
-.contato p{margin-top:clamp(24px,2.6vw,38px);max-width:27em}
-.contato .acao{font:400 clamp(1.5rem,2.2vw,2rem)/1.3 var(--serifa);margin-top:22px;align-self:flex-start}
+.contato p{margin-top:clamp(22px,2.4vw,34px);max-width:27em}
+.contato .zap{font:400 clamp(1.5rem,2.2vw,2rem)/1.3 var(--serifa);margin-top:26px;align-self:flex-start}
 .contato small{font-size:1rem;margin-top:12px;color:var(--areia)}
+.contato .portaria{margin-top:34px;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--cal) 30%,transparent);max-width:27em}
+.contato .portaria .rotulo{margin:0;color:var(--areia)}
+.contato .portaria a{font:400 1.45rem/1.3 var(--serifa);text-decoration:none;display:inline-block;padding:6px 0}
 @media(min-width:900px){
-  .contato{grid-template-columns:minmax(0,56fr) minmax(0,44fr);min-height:min(88svh,900px)}
+  .contato{grid-template-columns:minmax(0,52fr) minmax(0,48fr);min-height:min(88svh,900px)}
   .contato figure{height:auto;position:relative}
   .contato img{position:absolute;inset:0}
   .contato .fala{padding:64px var(--g) 64px clamp(28px,3.4vw,60px)}
 }
-.rodape{background:var(--porta);color:var(--areia);padding-block:28px 40px;font-size:1rem}
-.rodape .pag{display:grid;gap:16px;max-width:none}
+.rodape{background:var(--porta);color:var(--areia);padding-block:28px 40px;font-size:1rem;border-top:1px solid color-mix(in srgb,var(--cal) 16%,transparent)}
+.rodape .pag{display:grid;gap:10px;max-width:none}
 .rodape details{border:0}
-.rodape summary{min-height:44px;padding:6px 0;justify-content:flex-start}
+.rodape summary{display:inline-flex;min-height:44px;align-items:center;cursor:pointer}
 .rodape li{padding:5px 0;max-width:52em}
 
 @media(prefers-reduced-motion:reduce){
@@ -248,9 +265,11 @@ details p{padding:0 32px 22px 0;max-width:32em}
 <header class="topo" id="topo">
   <a class="marca" href="#inicio" data-t="nome"></a>
   <nav aria-label="Seções do guia">
-    <a href="#hospedagem">A hospedagem</a>
-    <a href="#apartamento">O apartamento</a>
-    <a href="#bairro">O bairro</a>
+    <a href="#studio">O Studio</a>
+    <a href="#essencial">Essencial</a>
+    <a href="#uso">Como usar</a>
+    <a href="#condominio">Condomínio</a>
+    <a href="#bairro">Bairro</a>
     <a href="#brasilia">Brasília</a>
     <a href="#contato">Contato</a>
   </nav>
@@ -260,61 +279,85 @@ details p{padding:0 32px 22px 0;max-width:32em}
 <dialog class="indice" id="indice" aria-label="Índice do guia">
   <div class="barra"><span data-t="nome"></span><button type="button" id="fecha-indice">Fechar</button></div>
   <ul>
-    <li><a href="#hospedagem"><b>A hospedagem</b><span>Endereço, horários, Wi-Fi, garagem e acesso</span></a></li>
-    <li><a href="#apartamento"><b>O apartamento</b><span>Como tudo funciona, cômodo por cômodo</span></a></li>
-    <li><a href="#bairro"><b>O bairro</b><span>Mercados, padarias, cafés, farmácias</span></a></li>
-    <li><a href="#brasilia"><b>Brasília</b><span>Passeios, pôr do sol e restaurantes</span></a></li>
-    <li><a href="#contato"><b>Contato</b><span>Fale com quem recebe você</span></a></li>
+    <li><a href="#studio"><b>O Studio</b><span>Cada canto, em fotos</span></a></li>
+    <li><a href="#essencial"><b>Informações essenciais</b><span>Chegada, horários, garagem e regras</span></a></li>
+    <li><a href="#uso"><b>Como usar</b><span>Equipamentos e enxoval</span></a></li>
+    <li><a href="#condominio"><b>Condomínio</b><span>Portaria, conveniência e garagem</span></a></li>
+    <li><a href="#bairro"><b>Pelo bairro</b><span>Mercados, cafés, restaurantes e bares</span></a></li>
+    <li><a href="#brasilia"><b>Descubra Brasília</b><span>Passeios e pôr do sol</span></a></li>
+    <li><a href="#contato"><b>Contato</b><span>Fale com a anfitriã</span></a></li>
   </ul>
-  <div class="rapido"><button class="acao copia-senha" type="button">Copiar senha do Wi-Fi</button></div>
+  <nav class="rapido" aria-label="Acesso rápido"><a href="#chegada">Chegada</a><a href="#wifi">Wi-Fi</a><a href="#regras">Regras</a><a href="#saida">Antes de sair</a></nav>
 </dialog>
 
 <main>
   <section class="abertura" id="inicio">
-    <div class="vao"><img src="fotos/porta.jpg" alt="Quarto iluminado pelo sol da tarde, visto pela porta entreaberta" width="1472" height="2194" fetchpriority="high"></div>
+    <div class="vao"><img src="fotos/porta.jpg" alt="Porta do studio entreaberta, com a fechadura eletrônica, e o quarto ao fundo" width="1333" height="2000" fetchpriority="high"></div>
     <div class="fala">
-      <h1>Sua estadia começa aqui</h1>
-      <p class="recado"><span id="saudacao"></span> <span data-t="boasVindas"></span></p>
+      <h1>Boas-vindas ao <span data-t="nome"></span></h1>
+      <blockquote><p data-t="boasVindas"></p><cite>Lucy Magalhães, anfitriã</cite></blockquote>
+      <div class="horario"><p><b data-t="checkin"></b><span>check-in</span></p><p><b data-t="checkout"></b><span>check-out</span></p></div>
+      <nav class="rapido" aria-label="Acesso rápido"><a href="#chegada">Chegada</a><a href="#wifi">Wi-Fi</a><a href="#regras">Regras</a><a href="#saida">Antes de sair</a><a href="#contato">Contato</a></nav>
       <p class="sol">Hoje o sol se põe às <span class="hora-sol"></span> em Brasília. <a class="acao" href="#poente">Onde ver</a></p>
     </div>
   </section>
 
-  <section class="hospedagem" id="hospedagem" style="padding-bottom:0">
+  <section class="studio pag" id="studio">
+    <h2>O Studio</h2>
+    <p class="intro">Moderno, com enxoval completo, vaga de garagem e ótima localização no Sudoeste. Recebe até cinco hóspedes.</p>
+    <figure class="panorama"><img src="fotos/studio.jpg" alt="Vista do studio inteiro: cozinha à esquerda, mesa posta em primeiro plano, cama e sofá ao fundo, junto à janela" width="1900" height="1068" loading="lazy"></figure>
+  </section>
+
+  <section class="essencial" id="essencial">
     <div class="pag">
-      <h2>A hospedagem</h2>
-      <p class="aviso suave">Este é um protótipo: horários, endereço, senhas e indicações são demonstrativos. <button type="button" class="alterna">Destacar o que será substituído</button></p>
+      <h2>Informações essenciais</h2>
       <div class="horas" id="horas"></div>
+      <p class="flexivel" data-t="flexivel"></p>
       <dl class="livro" id="livro"></dl>
     </div>
     <div class="combinados"><div class="pag" id="combinados"></div></div>
   </section>
 
-  <section class="apartamento pag" id="apartamento">
-    <h2>O apartamento</h2>
+  <section class="uso pag" id="uso">
+    <h2>Como usar o studio</h2>
+    <p class="intro">Nada aqui pede instruções especiais. Se surgir alguma dúvida, fale com a anfitriã.</p>
+    <div class="grupos" id="grupos"></div>
+    <p class="bom-saber suave" data-t="bomSaber"></p>
+  </section>
+
+  <section class="condominio" id="condominio">
+    <figure class="fachada"><img src="fotos/villa-verde.jpg" alt="Entrada do condomínio Villa Verde, com prédios brancos, palmeiras e gramado sob céu azul" width="1500" height="844" loading="lazy"></figure>
+    <div class="pag">
+      <div class="corpo">
+        <div><h2>O condomínio</h2><p class="intro">O studio fica no Villa Verde, na Quadra Mista 6 do Sudoeste.</p></div>
+        <div><dl id="condo"></dl><p class="suave" data-t="semLazer" style="margin-top:20px"></p></div>
+      </div>
+      <div class="fotos">
+        <div><figure><img src="fotos/conveniencia.jpg" alt="Loja de conveniência do condomínio, com geladeiras de bebidas e prateleiras" width="1500" height="843" loading="lazy"></figure><figcaption class="suave">A loja de conveniência, aberta 24 horas.</figcaption></div>
+        <div><figure><img src="fotos/garagem.jpg" alt="Garagem coberta do condomínio" width="1500" height="843" loading="lazy"></figure><figcaption class="suave">A garagem coberta.</figcaption></div>
+      </div>
+    </div>
   </section>
 
   <section class="bairro" id="bairro">
     <div class="pag">
       <div class="abre-secao">
-        <h2>O Sudoeste</h2>
-        <p>Aqui o endereço já ensina o caminho: SQSW são as superquadras residenciais, CLSW é o comércio local. Esta é a nossa seleção para o dia a dia, perto de casa.</p>
+        <h2>Pelo bairro</h2>
+        <p>Indicações da casa para o dia a dia. No Sudoeste, o endereço já ensina o caminho: CLSW é o comércio local, SQSW são as superquadras. O SIG, o setor vizinho, também tem boas mesas.</p>
       </div>
     </div>
     <nav class="atalhos" aria-label="Categorias do bairro"><div class="pag" id="atalhos"></div></nav>
     <div class="pag">
       <div class="lugares" id="lugares"></div>
-      <div class="uteis" id="uteis">
-        <div><h3>Serviços úteis</h3><div id="servicos"></div></div>
-        <div class="sos"><h3>Em uma emergência</h3>
-          <dl><div><dt>Samu</dt><dd><a href="tel:192">192</a></dd></div><div><dt>Bombeiros</dt><dd><a href="tel:193">193</a></dd></div><div><dt>Polícia</dt><dd><a href="tel:190">190</a></dd></div></dl>
-        </div>
+      <div class="sos" id="emergencia"><h3>Em uma emergência</h3>
+        <dl><div><dt>Samu</dt><dd><a href="tel:192">192</a></dd></div><div><dt>Bombeiros</dt><dd><a href="tel:193">193</a></dd></div><div><dt>Polícia</dt><dd><a href="tel:190">190</a></dd></div></dl>
       </div>
     </div>
   </section>
 
   <section class="brasilia" id="brasilia">
     <div class="horizonte">
-      <div class="pag"><h2>Explore Brasília</h2><p>Uma cidade desenhada para ser vista com céu em volta. Reserve uma manhã para a arquitetura e um fim de tarde para o lago.</p></div>
+      <div class="pag"><h2>Descubra Brasília</h2><p>Uma cidade desenhada para ser vista com céu em volta. Reserve uma manhã para a arquitetura e um fim de tarde para o lago.</p></div>
       <figure><img src="fotos/itamaraty2.jpg" alt="Canto dos arcos de concreto do Palácio Itamaraty contra o céu claro" width="1700" height="1051" loading="lazy"></figure>
     </div>
     <div class="passeios">
@@ -329,26 +372,23 @@ details p{padding:0 32px 22px 0;max-width:32em}
         <ul id="poente-lista"></ul>
       </div>
     </div>
-    <div class="mesas pag">
-      <figure><img src="fotos/restaurante2.jpg" alt="Mesa comprida de restaurante junto à janela" loading="lazy" width="1300" height="867"></figure>
-      <div><h3>Para sentar à mesa</h3><div id="mesas"></div></div>
-    </div>
   </section>
 
   <section class="contato" id="contato">
-    <figure><img src="fotos/bandeja.jpg" alt="Bandeja de café da manhã sendo servida sobre a cama" loading="lazy" width="1472" height="2208"></figure>
+    <figure><img src="fotos/mesa-posta.jpg" alt="Mesa de vidro posta para dois, com croissant, suco e taças de vinho" loading="lazy" width="1600" height="1066"></figure>
     <div class="fala">
-      <h2>Estamos por perto</h2>
-      <p>Uma dúvida, um pedido ou uma dica para o jantar: escreva quando precisar. Quem responde é <span data-t="anfitriao"></span>.</p>
-      <a class="acao" id="zap" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+      <h2>Fale com a anfitriã</h2>
+      <p>O atendimento é feito pelo chat da plataforma, <span data-t="atendimento"></span>. Em caso de urgência, fale com <span data-t="anfitria"></span> pelo WhatsApp, até as 22h.</p>
+      <a class="acao zap" id="zap" target="_blank" rel="noopener">Conversar no WhatsApp</a>
       <small id="zap-n"></small>
+      <div class="portaria"><p class="rotulo">Portaria do condomínio, 24 horas</p><a id="portaria"></a></div>
     </div>
   </section>
 </main>
 
 <footer class="rodape"><div class="pag">
-  <p>Protótipo com <span id="conta"></span> campos a substituir. <button type="button" class="acao alterna">Destacar o que será substituído</button></p>
-  <details><summary>Créditos das fotografias</summary><ul id="creditos"></ul><p>As fotografias receberam tratamento de cor.</p></details>
+  <p>Guia do hóspede do <span data-t="nome"></span>.</p>
+  <details><summary>Créditos das fotografias</summary><ul id="creditos"></ul></details>
 </div></footer>
 
 <script src="conteudo.js"></script>
@@ -356,19 +396,14 @@ details p{padding:0 32px 22px 0;max-width:32em}
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const t=s=>esc(s).replace(/\{\{(.+?)\}\}/g,'<span class="campo">$1</span>');   // {{demonstrativo}}
-const puro=s=>String(s).replace(/\{\{|\}\}/g,'');
-const mapa=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(puro(q));
-const noMapa=(q,nome)=>`<a class="acao" href="${mapa(q)}" target="_blank" rel="noopener" aria-label="Ver ${esc(puro(nome))} no mapa">Ver no mapa</a>`;
-const lugar=([n,d,q])=>`<div class="lugar"><b>${t(n)}</b>${noMapa(q,n)}<p>${t(d)}</p></div>`;
-const G=GUIA,H=G.hospedagem;
+const mapa=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const noMapa=(q,nome)=>q?`<a class="acao" href="${mapa(q)}" target="_blank" rel="noopener" aria-label="Ver ${esc(nome)} no mapa">Ver no mapa</a>`:'';
+const G=GUIA;
 
-$$('[data-t]').forEach(e=>e.innerHTML=t(G[e.dataset.t]));
+$$('[data-t]').forEach(e=>e.textContent=G[e.dataset.t]);
 
-/* saudação e pôr do sol, sempre no horário de Brasília */
-const bsb=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,+p.value]));
-let quem=G.hospede;try{quem=new URLSearchParams(location.search).get('hospede')||quem}catch{}
-$('#saudacao').textContent=(bsb.hour<5||bsb.hour>=18?'Boa noite':bsb.hour<12?'Bom dia':'Boa tarde')+(quem?', '+quem.slice(0,40):'')+'.';
+/* pôr do sol, sempre no horário de Brasília */
+const bsb=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,+p.value]));
 const porDoSol=(a,m,d,lat=-15.79,lon=-47.93,fuso=-3)=>{
   const R=Math.PI/180,n=Math.round((Date.UTC(a,m-1,d)-Date.UTC(a,0,1))/864e5)+1,g=2*Math.PI/365*(n-1+.75);
   const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
@@ -380,33 +415,35 @@ const porDoSol=(a,m,d,lat=-15.79,lon=-47.93,fuso=-3)=>{
 const sol=porDoSol(bsb.year,bsb.month,bsb.day);
 $$('.hora-sol').forEach(e=>e.textContent=sol);
 
-/* a hospedagem */
-$('#horas').innerHTML=[['Check-in',H.checkin],['Check-out',H.checkout]].map(([n,h])=>`<div><p>${n}</p><strong>${t(h.hora)}</strong><p>${t(h.nota)}</p></div>`).join('');
-$('#livro').innerHTML=
-`<div><dt class="suave">Endereço</dt><dd>${t(H.endereco.linhas)}</dd><dd>${t(H.endereco.nota)}</dd><dd><a class="acao" href="${mapa(H.endereco.mapa)}" target="_blank" rel="noopener">Abrir no mapa</a></dd></div>
-<div><dt class="suave">Wi-Fi</dt><dd class="par"><i>Rede</i><span>${t(H.wifi.rede)}</span><i>Senha</i><span id="senha">${t(H.wifi.senha)}</span></dd><dd><button class="acao copia-senha" type="button">Copiar senha</button></dd></div>
-<div><dt class="suave">Garagem</dt><dd>${t(H.garagem.vaga)}</dd><dd>${t(H.garagem.nota)}</dd></div>`;
-const lista=(h,a)=>`<div><h3>${h}</h3><ul>${a.map(x=>`<li>${t(x)}</li>`).join('')}</ul></div>`;
-$('#combinados').innerHTML=`<div class="acesso"><h3>Como entrar no apartamento</h3><ol class="passos">${H.acesso.map(x=>`<li><span>${t(x)}</span></li>`).join('')}</ol></div>`+lista('Combinados da casa',H.regras)+lista('Na hora de ir',H.saida);
+/* o studio */
+$('#studio').insertAdjacentHTML('beforeend',`<nav class="por-comodo" aria-label="Ambientes">${G.studio.map((c,i)=>`<a class="acao" href="#ambiente-${i+1}">${esc(c.nome)}</a>`).join('')}</nav>`+G.studio.map((c,i)=>`<article class="comodo" id="ambiente-${i+1}"><figure><img src="fotos/${c.foto}" alt="${esc(c.alt)}" loading="lazy" width="1600" height="1066"></figure><div><h3>${esc(c.nome)}</h3><p>${esc(c.texto)}</p>${c.foto2?`<figure class="detalhe"><img src="fotos/${c.foto2}" alt="${esc(c.alt2)}" loading="lazy" width="1500" height="1000"></figure>`:''}</div></article>`).join(''));
 
-/* o apartamento */
-$('#apartamento').insertAdjacentHTML('beforeend',`<nav class="por-comodo" aria-label="Cômodos">${G.comodos.map((c,i)=>`<a class="acao" href="#comodo-${i+1}">${esc(puro(c.nome))}</a>`).join('')}</nav>`+G.comodos.map((c,i)=>`<article class="comodo" id="comodo-${i+1}"><figure><img src="fotos/${c.foto}" alt="${esc(c.alt)}" loading="lazy"></figure><div><h3>${t(c.nome)}</h3>${c.itens.map(([n,d])=>`<details><summary>${t(n)}</summary><p>${t(d)}</p></details>`).join('')}</div></article>`).join(''));
+/* informações essenciais */
+$('#horas').innerHTML=[['Check-in, a partir das',G.checkin],['Check-out, até as',G.checkout]].map(([n,h])=>`<div><p>${n}</p><strong>${esc(h)}</strong></div>`).join('');
+$('#livro').innerHTML=
+`<div><dt class="suave">Endereço</dt><dd>${esc(G.endereco.linhas)}</dd><dd>${esc(G.endereco.nota)}</dd><dd><a class="acao" href="${mapa(G.endereco.mapa)}" target="_blank" rel="noopener">Abrir no mapa</a></dd></div>
+<div id="wifi"><dt class="suave">Wi-Fi</dt><dd>Rede ${esc(G.wifi.rede)}</dd><dd>${esc(G.wifi.nota)}</dd></div>
+<div id="garagem"><dt class="suave">Garagem</dt><dd>${esc(G.garagem.vaga)}</dd><dd>${esc(G.garagem.nota)}</dd></div>`;
+const lista=(id,h,a)=>`<div id="${id}"><h3>${h}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+$('#combinados').innerHTML=`<div class="acesso" id="chegada"><h3>Na chegada</h3><ol class="passos">${G.chegada.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol><p class="nota suave">Por segurança, senhas e códigos nunca são publicados neste guia.</p></div>`+lista('regras','Regras da casa',G.regras)+lista('saida','Antes de sair',G.saida);
+
+/* como usar e condomínio */
+$('#grupos').innerHTML=G.uso.map(g=>`<div><h3>${esc(g.titulo)}</h3><ul>${g.itens.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+$('#condo').innerHTML=G.condominio.map(([n,d])=>`<div><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join('');
 
 /* o bairro */
-$('#atalhos').innerHTML=G.bairro.map(b=>`<a href="#${b.id}">${b.nome}</a>`).join('')+'<a href="#uteis">Serviços úteis</a>';
-$('#lugares').innerHTML=G.bairro.map(b=>`<article class="categoria" id="${b.id}"><figure><img src="fotos/${b.foto}" alt="${esc(b.alt)}" loading="lazy"></figure><h3>${b.nome}</h3>${b.lugares.map(lugar).join('')}</article>`).join('');
-$('#servicos').innerHTML=G.servicos.map(lugar).join('');
+$('#atalhos').innerHTML=G.bairro.map(b=>`<a href="#${b.id}">${esc(b.nome)}</a>`).join('')+'<a href="#emergencia">Emergência</a>';
+$('#lugares').innerHTML=G.bairro.map(b=>`<article class="categoria" id="${b.id}"><h3>${esc(b.nome)}</h3>${b.lugares.map(([n,e,d,q])=>`<div class="lugar"><b>${esc(n)}</b>${noMapa(q,n)}<p>${[e,d].filter(Boolean).map(esc).join('. ').replace(/\.\./g,'.')}</p></div>`).join('')}</article>`).join('');
 
 /* Brasília */
-$('#trilho').innerHTML=G.passeios.map(p=>`<li style="--l:${+p.l}"><figure><img src="fotos/${p.foto}" alt="${esc(p.nome)}" loading="lazy"></figure><h3>${t(p.nome)}</h3><p>${t(p.texto)}</p>${noMapa(p.mapa,p.nome)}</li>`).join('');
-$('#poente-lista').innerHTML=G.poente.map(([n,q])=>`<li><a class="acao" href="${mapa(q)}" target="_blank" rel="noopener">${t(n)}</a></li>`).join('');
-$('#mesas').innerHTML=G.mesas.map(([n,k,d,q])=>`<div class="lugar"><b>${t(n)}</b>${noMapa(q,n)}<p class="suave">${t(k)}</p><p>${t(d)}</p></div>`).join('');
+$('#trilho').innerHTML=G.passeios.map(p=>`<li style="--l:${+p.l}"><figure><img src="fotos/${p.foto}" alt="${esc(p.nome)}" loading="lazy"></figure><h3>${esc(p.nome)}</h3><p>${esc(p.texto)}</p>${noMapa(p.mapa,p.nome)}</li>`).join('');
+$('#poente-lista').innerHTML=G.poente.map(([n,q])=>`<li><a class="acao" href="${mapa(q)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('');
 
 /* contato e rodapé */
 $('#zap').href=`https://wa.me/${G.whatsapp.numero}?text=${encodeURIComponent(G.whatsapp.mensagem)}`;
-$('#zap-n').innerHTML=t(G.whatsapp.exibicao);
+$('#zap-n').textContent=G.whatsapp.exibicao;
+const po=$('#portaria');po.href='tel:'+G.portaria.numero;po.textContent=G.portaria.exibicao;
 $('#creditos').innerHTML=G.creditos.map(([n,d])=>`<li>${esc(n)}: ${esc(d)}</li>`).join('');
-$('#conta').textContent=new Set($$('.campo').map(e=>e.textContent)).size;
 
 /* ---- interações ---- */
 const trilho=$('#trilho'),ant=$('#ant'),prox=$('#prox');
@@ -419,26 +456,18 @@ ant.onclick=()=>anda(-1);prox.onclick=()=>anda(1);
 trilho.addEventListener('scroll',pontas,{passive:true});addEventListener('resize',pontas);pontas();
 trilho.addEventListener('keydown',e=>{if(e.target===trilho&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();anda(e.key==='ArrowRight'?1:-1)}});
 
-$$('.copia-senha').forEach(b=>{const antes=b.textContent;b.onclick=async()=>{
-  try{await navigator.clipboard.writeText(puro(H.wifi.senha));b.textContent='Senha copiada'}
-  catch{b.textContent='Senha: '+puro(H.wifi.senha)}
-  setTimeout(()=>b.textContent=antes,4000)}});
-
-$$('.alterna').forEach(b=>b.onclick=()=>{const on=document.body.classList.toggle('destacar');$$('.alterna').forEach(x=>{x.textContent=on?'Ocultar destaque':'Destacar o que será substituído';x.setAttribute('aria-pressed',on)})});
-
 const ind=$('#indice');
 $('#abre-indice').onclick=()=>ind.showModal();$('#fecha-indice').onclick=()=>ind.close();
 ind.addEventListener('click',e=>{if(e.target.closest('a'))ind.close()});
 
 const topo=$('#topo');
-const olhoTopo=new IntersectionObserver(([e])=>topo.classList.toggle('claro',!e.isIntersecting),{rootMargin:'-61px 0px 0px'});
-olhoTopo.observe($('#inicio'));
+new IntersectionObserver(([e])=>topo.classList.toggle('claro',!e.isIntersecting),{rootMargin:'-61px 0px 0px'}).observe($('#inicio'));
 const marca=(links,faixa)=>{const m=new Map(links.map(a=>[$(a.getAttribute('href')),a]));
   const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=m.get(e.target);a.setAttribute('aria-current','true');
     const c=a.parentElement;if(c.id==='atalhos')c.scrollTo({left:a.offsetLeft-c.offsetLeft-40})}}),{rootMargin:faixa});
   m.forEach((_,s)=>o.observe(s));return o};
-const olhoNav=marca($$('.topo nav a'),'-45% 0px -50%');
-const olhoBairro=marca($$('#atalhos a'),'-30% 0px -65%');
+marca($$('.topo nav a'),'-45% 0px -50%');
+marca($$('#atalhos a'),'-30% 0px -65%');
 }
 </script>
 </body>
