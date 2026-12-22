@@ -279,6 +279,31 @@ footer dl{display:grid;gap:4px;margin-top:6px}
 footer dt{display:inline;color:var(--papel)}
 footer dd{display:inline}
 
+
+/* ---------- galeria do studio ---------- */
+.galeria-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:clamp(80px,10vw,150px) 0 26px;padding-top:26px;border-top:1px solid var(--linha);scroll-margin-top:90px}
+.galeria-cab h3{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:300}
+.galeria{--c:2;--g:8px;--cw:calc((min(100vw,var(--max)) - 2*var(--mg) - (var(--c) - 1)*var(--g))/var(--c));display:grid;grid-template-columns:repeat(var(--c),1fr);grid-auto-rows:calc(var(--cw)/2);grid-auto-flow:dense;gap:var(--g)}
+@media (min-width:900px){.galeria{--c:4;--g:14px}}
+.galeria button{position:relative;overflow:hidden;background:var(--areia);cursor:zoom-in;grid-row:span 3}
+.galeria .h{grid-column:span 2}
+.galeria .l{grid-column:1/-1}
+@media (min-width:900px){.galeria .l{grid-row:span 4}}
+.galeria img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.galeria button:hover img{transform:scale(1.03)}
+.galeria button:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+#foto{background:#141a16;color:var(--papel);width:100%;height:100%;max-width:none;max-height:none;margin:0}
+#foto::backdrop{background:#141a16}
+.lux{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+.lux-topo{display:flex;justify-content:space-between;align-items:center;padding:10px var(--mg)}
+.lux-topo span{font-size:.85rem;letter-spacing:.06em;opacity:.7}
+.lux figure{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 var(--mg)}
+.lux figure img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.lux-pe{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--mg) calc(18px + env(safe-area-inset-bottom))}
+.lux-pe p{font:italic 300 1.25rem/1.35 var(--serif);flex:1;text-align:center}
+.lux button{min-width:44px;min-height:44px;color:inherit;font-size:.9rem;letter-spacing:.03em}
+.lux .seta{font:300 2rem/1 var(--serif);width:48px}
+
 /* ---------- busca e índice ---------- */
 dialog{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--papel);color:var(--texto)}
 dialog::backdrop{background:rgba(20,22,18,.5)}
@@ -386,6 +411,8 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
     <figure class="panorama"><img src="fotos/visao.jpg" alt="Vista geral do studio: cozinha à esquerda, cama ao fundo, TV na coluna, sofá e mesa posta" loading="lazy" width="1800" height="1012"></figure>
     <nav class="comodos-nav" id="comodos-nav" aria-label="Ambientes do studio"></nav>
     <div id="comodos"></div>
+    <div class="galeria-cab" id="galeria-studio"><h3>Em detalhes</h3><p class="rotulo">Toque numa foto para ver maior.</p></div>
+    <div class="galeria" id="galeria"></div>
   </div>
 </section>
 
@@ -545,6 +572,14 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
   </div>
 </footer>
 
+<dialog id="foto" aria-label="Fotos do studio">
+  <div class="lux">
+    <div class="lux-topo"><span id="foto-n"></span><button type="button" class="fechar" data-fecha>Fechar</button></div>
+    <figure><img id="foto-img" alt=""></figure>
+    <div class="lux-pe"><button type="button" class="seta" id="foto-ant" aria-label="Foto anterior">‹</button><p id="foto-leg"></p><button type="button" class="seta" id="foto-prox" aria-label="Próxima foto">›</button></div>
+  </div>
+</dialog>
+
 <dialog id="busca" aria-label="Buscar no guia">
   <div class="dlg">
     <div class="dlg-topo">
@@ -610,13 +645,26 @@ $$('.hora-sol').forEach(e=>e.textContent=porDoSol(bsb.year,bsb.month,bsb.day));
 $('#poente-lista').innerHTML=G.poente.map(([n,q])=>`<li><a class="link" href="${mapa(q)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('');
 
 /* o studio */
-$('#comodos-nav').innerHTML=G.studio.map((c,i)=>`<a href="#ambiente-${i+1}">${esc(c.nome)}</a>`).join('');
+$('#comodos-nav').innerHTML=G.studio.map((c,i)=>`<a href="#ambiente-${i+1}">${esc(c.nome)}</a>`).join('')+(G.galeria?'<a href="#galeria-studio">Em detalhes</a>':'');
 $('#comodos').innerHTML=G.studio.map((c,i)=>{
   const vert=c.h>c.w, estreito=!vert&&c.w<1200;
   return `<article class="comodo${vert?' vertical':''}${estreito?' estreito':''}" id="ambiente-${i+1}">
   <figure><img src="fotos/${c.foto}" alt="${esc(c.alt)}" loading="lazy" width="${c.w}" height="${c.h}"></figure>
   <div class="txt"><span class="num">${String(i+1).padStart(2,'0')} de ${String(G.studio.length).padStart(2,'0')}</span><h3>${esc(c.nome)}</h3><p>${esc(c.texto)}</p>${c.foto2?`<figure class="detalhe"><img src="fotos/${c.foto2}" alt="${esc(c.alt2)}" loading="lazy" width="900" height="1350"></figure>`:''}</div>
   </article>`}).join('');
+
+
+/* galeria e foto ampliada */
+const GL=G.galeria||[];
+$('#galeria').innerHTML=GL.map((f,i)=>`<button type="button" class="${f.forma}" data-i="${i}" aria-label="Ver foto: ${esc(f.legenda)}"><img src="fotos/galeria/${f.foto}-p.jpg" alt="${esc(f.legenda)}" loading="lazy"></button>`).join('');
+const dFoto=$('#foto');let fi=0;
+const mostra=i=>{fi=(i+GL.length)%GL.length;const f=GL[fi];$('#foto-img').src=`fotos/galeria/${f.foto}.jpg`;$('#foto-img').alt=f.legenda;$('#foto-leg').textContent=f.legenda;$('#foto-n').textContent=`${fi+1} de ${GL.length}`;const p=new Image();p.src=`fotos/galeria/${GL[(fi+1)%GL.length].foto}.jpg`};
+$('#galeria').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mostra(+b.dataset.i);dFoto.showModal()});
+$('#foto-ant').addEventListener('click',()=>mostra(fi-1));
+$('#foto-prox').addEventListener('click',()=>mostra(fi+1));
+dFoto.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')mostra(fi-1);if(e.key=='ArrowRight')mostra(fi+1)});
+let tx=null;dFoto.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+dFoto.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)mostra(fi+(d<0?1:-1));tx=null});
 
 /* comodidades e condomínio */
 $('#grupos').innerHTML=G.uso.map(g=>`<div class="grupo"><h3>${esc(g.titulo)}</h3><ul>${g.itens.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
@@ -658,6 +706,7 @@ const vis=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const palavras={mercados:'mercado supermercado farmacia remedio drogaria compras',cafes:'cafe padaria pao cafeteria cafe da manha',restaurantes:'restaurante comer jantar almoco comida',pizzarias:'pizza pizzaria restaurante comer jantar',hamburguerias:'hamburguer burger lanche restaurante comer',bares:'bar chope cerveja drink happy hour beber'};
 const ix=[
+  {t:'Fotos do studio',d:'Galeria com detalhes do quarto, da cozinha, da mesa e do banheiro.',h:'#galeria-studio',k:'fotos foto galeria imagens detalhes decoracao'},
   {t:'Check-in e check-out',d:`Check-in a partir das ${G.checkin}, check-out até as ${G.checkout}.`,h:'#horarios',k:'horario hora entrada saida checkin checkout'},
   {t:'Check-in antecipado e late check-out',d:G.flexivel,h:'#horarios',k:'early late antecipado tarde cedo checkin checkout'},
   {t:'Chegada',d:'Cadastro na portaria, biometria facial e self check-in.',h:'#chegada',k:'chegar portaria cadastro biometria fechadura senha porta acesso self check-in documento cpf'},

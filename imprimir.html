@@ -54,6 +54,7 @@ ul li::before{content:"–";color:var(--oliva)}
 .pas img{width:100%;height:38mm;object-fit:cover;display:block}
 .pas b{display:block;font:400 13pt/1.2 "Cormorant Garamond",serif;margin-top:2mm}
 .pas span{font-size:8.8pt;color:var(--suave);display:block;line-height:1.45}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.gal img{width:100%;height:56mm;object-fit:cover;display:block}
 .rodape{position:absolute;left:18mm;right:18mm;bottom:10mm;font-size:7.5pt;color:var(--suave);display:flex;justify-content:space-between}
 .escura .rodape{color:rgba(246,242,234,.55)}
 .contato a{font:300 22pt/1.2 "Cormorant Garamond",serif;color:inherit;text-decoration:none}
@@ -90,6 +91,8 @@ ${rod()}</section>
 
 <section class="folha"><h2>O Studio</h2><div class="amb">${amb(0,6)}</div>${rod()}</section>
 <section class="folha"><div class="amb">${amb(6,10)}</div><h3 style="margin-top:10mm">O condomínio</h3>${G.condominio.map(([t,d])=>lugar([t,'',d])).join('')}<p class="nota">${esc(G.semLazer)}</p>${rod()}</section>
+
+<section class="folha"><h2>Em detalhes</h2><div class="gal">${['g02','g03','g04','g05','g07','g09','g10','g11','g13','g16','g14','g17'].map(f=>`<img src="fotos/galeria/${f}-p.jpg" alt="">`).join('')}</div>${rod()}</section>
 
 <section class="folha"><h2>Locais indicados</h2><div class="duas"><div>${bloco('mercados')}${bloco('cafes')}</div><div>${bloco('restaurantes')}${bloco('pizzarias')}</div></div>${rod()}</section>
 <section class="folha"><div class="duas"><div>${bloco('hamburguerias')}${bloco('bares')}</div><div><h3>Emergência</h3>${lugar(['SAMU','192',''])}${lugar(['Bombeiros','193',''])}${lugar(['Polícia','190',''])}</div></div>${rod()}</section>

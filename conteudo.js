@@ -89,6 +89,28 @@ const GUIA = {
       texto: "A porta tem fechadura eletrônica. A senha de acesso chega no dia da hospedagem, perto das 15h, por mensagem." }
   ],
 
+  /* ---------- Galeria do studio: fotos em fotos/galeria (gNN.jpg grande, gNN-p.jpg leve) ----------
+     forma: "h" horizontal, "v" vertical, "l" panorâmica */
+  galeria: [
+    { foto: "g01", forma: "l", legenda: "O studio visto da entrada: cozinha, mesa, sofá e, ao fundo, a cama." },
+    { foto: "g02", forma: "h", legenda: "A cabeceira em madeira, com arandelas e quadros." },
+    { foto: "g03", forma: "v", legenda: "Almofada e peseira em tom terracota." },
+    { foto: "g04", forma: "v", legenda: "Luz quente ao lado da cama." },
+    { foto: "g05", forma: "h", legenda: "Enxoval branco." },
+    { foto: "g07", forma: "v", legenda: "Aromatizador e controles no móvel da TV." },
+    { foto: "g06", forma: "h", legenda: "A cama vista do móvel da TV." },
+    { foto: "g08", forma: "l", legenda: "Da cama: TV, sofá, mesa e, à direita, o banheiro." },
+    { foto: "g09", forma: "v", legenda: "Mesa posta." },
+    { foto: "g10", forma: "h", legenda: "Detalhe da mesa de vidro." },
+    { foto: "g11", forma: "h", legenda: "A bandeja do café, com cápsulas e sachês." },
+    { foto: "g13", forma: "h", legenda: "A bancada da cozinha." },
+    { foto: "g12", forma: "h", legenda: "Armário com micro-ondas e liquidificador." },
+    { foto: "g16", forma: "v", legenda: "Sofá-cama aberto, com toalhas." },
+    { foto: "g17", forma: "v", legenda: "Prateleiras com plantas, no banheiro." },
+    { foto: "g14", forma: "h", legenda: "Pia do banheiro." },
+    { foto: "g15", forma: "h", legenda: "Toalhas e papel higiênico sob a pia." }
+  ],
+
   /* ---------- Como usar ---------- */
   uso: [
     { titulo: "Cozinha", itens: ["Geladeira, micro-ondas e airfryer", "Sanduicheira e liquidificador", "Filtro de água", "Cafeteira Nespresso, com cápsulas de cortesia"] },
