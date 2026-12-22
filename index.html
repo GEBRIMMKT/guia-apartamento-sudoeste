@@ -2,405 +2,599 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guia do Studio Villa Verde</title>
-<meta name="claude:search" content="Guia digital do hóspede do Studio Villa Verde, no Sudoeste, em Brasília. Reúne chegada e portaria, check-in e check-out, garagem, regras da casa, equipamentos do studio, condomínio, indicações de restaurantes e mercados do bairro, passeios pela cidade, horário do pôr do sol e contato com a anfitriã. Visual editorial em tons terrosos com fotografias reais do studio.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guia do hóspede do Studio Villa Verde, no Sudoeste, em Brasília: o studio, a chegada, o bairro e a cidade.">
 <meta name="robots" content="noindex">
-<meta name="description" content="Tudo para a sua estadia no Studio Villa Verde, no Sudoeste, em Brasília: chegada, studio, bairro e cidade.">
+<meta name="theme-color" content="#1f2b25">
 <meta property="og:title" content="Boas-vindas ao Studio Villa Verde">
-<meta property="og:description" content="Guia do hóspede do Studio Villa Verde, no Sudoeste, em Brasília.">
+<meta property="og:description" content="O studio, a chegada, o bairro e a cidade, num só lugar.">
 <meta property="og:image" content="https://gebrimmkt.github.io/guia-apartamento-sudoeste/fotos/compartilhar.jpg">
-<meta name="theme-color" content="#6e4a31">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Gilda+Display&display=swap">
-<link rel="preload" as="image" href="fotos/porta.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="fotos/capa-m.jpg" media="(max-width: 700px)">
+<link rel="preload" as="image" href="fotos/capa.jpg" media="(min-width: 701px)">
 <style>
 :root{
-  color-scheme:light;
-  --cal:#fbf8f3;      /* off-white */
-  --ceu:#f6ecdf;      /* bege do céu da foto do Itamaraty */
-  --areia:#e9ddcd;
-  --porta:#6e4a31;    /* a madeira da porta, na sombra */
-  --terra:#7a6150;
-  --grafite:#2b2622;
-  --linha:color-mix(in srgb,var(--terra) 28%,transparent);
-  --serifa:"Gilda Display","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --texto:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
-  --g:max(5.5vw,22px);
-  --v:clamp(88px,12vw,184px);
-  --topo:60px;
+  --papel:#f6f2ea; --marfim:#efe9de; --areia:#e2d7c5; --taupe:#a39380;
+  --oliva:#6c705a; --verde:#1f2b25; --verde-2:#2a3830; --grafite:#22211d;
+  --texto:#2b2a25; --suave:#6a655a; --linha:rgba(34,33,29,.16); --linha-c:rgba(246,242,234,.22);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  --mg:clamp(20px,5vw,72px); --max:1280px; --barra:64px;
 }
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topo) + 20px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cal);color:var(--grafite);font:400 1.0625rem/1.6 var(--texto);overflow-x:clip}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--papel);color:var(--texto);font:300 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
+@media (min-width:1000px){body{padding-bottom:0}.capa{height:100svh!important}}
 img{display:block;width:100%;height:100%;object-fit:cover}
-h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
-ul,ol{list-style:none}
-h1,h2,h3{font-family:var(--serifa);font-weight:400;text-wrap:balance}
-h2{font-size:clamp(2.4rem,5.4vw,4.8rem);line-height:1.08;letter-spacing:-.015em}
-h3{font-size:clamp(1.5rem,2.2vw,2.05rem);line-height:1.2;letter-spacing:-.005em}
 a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-:focus-visible{outline:2px solid currentColor;outline-offset:5px}
-[hidden]{display:none!important}
-
-/* ação em texto: o único "botão" do guia */
-.acao{display:inline-block;padding:10px 0;margin:-10px 0;font-size:1rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.36em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);transition:text-decoration-color .2s}
-.acao:hover{text-decoration-color:currentColor}
-
-.pag{padding-inline:var(--g);max-width:1480px;margin-inline:auto}
-.suave{color:var(--terra)}
-.intro{margin-top:22px;max-width:34em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--oliva);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pag{max-width:var(--max);margin-inline:auto;padding-inline:var(--mg)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(2.6rem,7vw,5.4rem)}
+h3{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:400}
+.rotulo{font:400 .82rem/1.3 var(--sans);letter-spacing:.06em;color:var(--suave)}
+.lede{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.4;font-weight:400;max-width:30em}
+.link{display:inline-flex;align-items:center;gap:.5em;font:400 .92rem/1 var(--sans);letter-spacing:.02em;text-decoration:none;border-bottom:1px solid currentColor;padding:12px 0 5px;min-height:44px}
+.link:hover{color:var(--oliva)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;padding:0 26px;font:400 .95rem/1 var(--sans);letter-spacing:.03em;text-decoration:none;border:1px solid currentColor;transition:background .25s,color .25s}
+.botao.cheio{background:var(--papel);color:var(--verde);border-color:var(--papel)}
+.botao.cheio:hover{background:var(--areia);border-color:var(--areia)}
+.botao.vazado:hover{background:rgba(246,242,234,.12)}
+.botao.escuro{background:var(--verde);color:var(--papel);border-color:var(--verde)}
+.botao.escuro:hover{background:var(--verde-2)}
+section{position:relative}
+.secao{padding-block:clamp(84px,12vw,170px)}
+.cab{display:grid;gap:22px;margin-bottom:clamp(44px,6vw,88px)}
+@media (min-width:900px){.cab{grid-template-columns:5fr 6fr;align-items:end;column-gap:64px}}
 
 /* ---------- topo ---------- */
-.topo{position:sticky;top:0;z-index:10;height:var(--topo);display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:var(--g);background:var(--porta);color:var(--cal);transition:background-color .5s,color .5s}
-.topo.claro{background:var(--cal);color:var(--grafite);box-shadow:0 1px 0 var(--linha)}
-.topo .marca{font-family:var(--serifa);font-size:1.2rem;text-decoration:none;white-space:nowrap}
-.topo nav{display:none;gap:clamp(18px,2vw,34px)}
-.topo nav a{font-size:1rem;text-decoration:none;padding:12px 0;text-underline-offset:.4em;white-space:nowrap}
-.topo nav a:hover,.topo nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px}
-.topo .abre{padding:12px 0 12px 20px}
-@media(min-width:1120px){.topo nav{display:flex}.topo .abre{display:none}}
-
-/* ---------- índice (celular) ---------- */
-.indice{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;padding:0 var(--g) 32px;background:var(--porta);color:var(--cal);overflow-y:auto}
-.indice[open]{display:flex;flex-direction:column}
-.indice::backdrop{background:var(--porta)}
-.indice .barra{height:var(--topo);flex:none;display:flex;justify-content:space-between;align-items:center;font-family:var(--serifa);font-size:1.25rem}
-.indice .barra button{font:400 1.0625rem var(--texto);padding:12px 0 12px 20px}
-.indice ul{margin-top:clamp(8px,3vh,36px)}
-.indice li a{display:block;padding:9px 0;text-decoration:none}
-.indice li b{display:block;font:400 1.85rem/1.15 var(--serifa)}
-.indice li span{font-size:1rem;opacity:.78}
-
-/* atalhos para o que mais se procura */
-.rapido{display:flex;flex-wrap:wrap;gap:6px 26px}
-.rapido a{display:inline-block;padding:10px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.36em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
-.indice .rapido{margin-top:auto;padding-top:26px}
-
-/* ---------- 1. abertura: a página é a porta ---------- */
-.abertura{display:grid;background:var(--porta);color:var(--cal)}
-.vao{position:relative;overflow:hidden;height:48svh;min-height:300px}
-.vao img{object-position:62% 50%}
-.vao::before,.vao::after{content:"";position:absolute;inset:0 50% 0 0;background:var(--porta);transform:translateX(-101%);animation:abrir-e 2s cubic-bezier(.65,0,.15,1) .25s backwards}
-.vao::after{inset:0 0 0 50%;transform:translateX(101%);animation-name:abrir-d}
-@keyframes abrir-e{from{transform:translateX(-12%)}}
-@keyframes abrir-d{from{transform:translateX(12%)}}
-.abertura .fala{padding:34px var(--g) 44px;display:flex;flex-direction:column;justify-content:flex-end}
-.abertura h1{font-size:clamp(2.6rem,5vw,5rem);line-height:1.08;letter-spacing:-.015em;max-width:8em}
-.abertura blockquote{margin-top:clamp(22px,2.6vw,34px);max-width:30em}
-.abertura blockquote p{font-size:1.0625rem}
-.abertura cite{display:block;margin-top:12px;font-style:normal;color:var(--areia)}
-.abertura .horario{display:flex;gap:clamp(28px,4vw,56px);margin-top:clamp(26px,3vw,40px)}
-.abertura .horario b{display:block;font:400 2.4rem/1.1 var(--serifa);font-variant-numeric:lining-nums}
-.abertura .horario span{font-size:1rem;color:var(--areia)}
-.abertura .rapido{margin-top:clamp(20px,2.4vw,30px)}
-.abertura .sol{margin-top:clamp(18px,2.2vw,28px);max-width:26em;color:var(--areia);font-size:1rem}
-@media(min-width:900px){
-  .abertura{grid-template-columns:minmax(0,52fr) minmax(0,48fr);min-height:calc(100svh - var(--topo))}
-  .vao{height:auto;min-height:640px}
-  .vao img{position:absolute;inset:0;object-position:60% 50%;mask-image:linear-gradient(to right,#000 92%,transparent)}
-  .abertura .fala{padding:56px var(--g) clamp(44px,5vw,80px) clamp(28px,3.4vw,60px)}
+.topo{position:fixed;inset:0 0 auto;z-index:20;color:var(--papel);transition:background .35s,color .35s,box-shadow .35s}
+.topo .pag{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none}
+.marca{font:400 1.45rem/1 var(--serif);text-decoration:none;letter-spacing:.01em}
+.topo nav{display:none}
+.topo.claro{background:rgba(246,242,234,.96);color:var(--texto);box-shadow:0 1px 0 var(--linha);backdrop-filter:blur(8px)}
+.topo .acoes{display:flex;align-items:center;gap:6px}
+.topo .acoes button,.topo .acoes a{font:400 .88rem/1 var(--sans);letter-spacing:.03em;padding:12px 10px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.topo .pdf-topo{display:none!important}
+@media (min-width:1000px){
+  .topo nav{display:flex;gap:26px}
+  .topo nav a{font:400 .88rem/1 var(--sans);letter-spacing:.03em;text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
+  .topo nav a:hover,.topo nav a[aria-current]{border-bottom-color:currentColor}
+  .topo .pdf-topo{display:inline-flex!important}
 }
 
-/* ---------- 2. o studio ---------- */
-.studio{padding-block:var(--v)}
-.studio .panorama{margin-top:clamp(40px,5vw,72px);aspect-ratio:16/9;overflow:hidden}
-.studio .panorama img{object-position:50% 55%}
-.por-comodo{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:28px}
-.por-comodo .acao{margin:0}
-.comodo{display:grid;gap:26px;scroll-margin-top:calc(var(--topo) + 24px);margin-top:clamp(64px,8vw,136px);align-items:end}
-.por-comodo+.comodo{margin-top:clamp(48px,6vw,96px)}
-.comodo>figure{aspect-ratio:4/3;overflow:hidden}
-.comodo h3{font-size:clamp(2rem,3.6vw,3.2rem);margin-bottom:14px}
-.comodo p{max-width:28em}
-.comodo .detalhe{margin-top:28px;aspect-ratio:3/2;overflow:hidden;max-width:420px}
-@media(min-width:800px){
-  .comodo{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
-  .comodo>figure{grid-column:1/8;aspect-ratio:3/2.15}
-  .comodo>div{grid-column:8/13;padding-left:clamp(10px,3vw,56px)}
-  .comodo:nth-of-type(even)>figure{grid-column:6/13;grid-row:1}
-  .comodo:nth-of-type(even)>div{grid-column:1/6;padding:0 clamp(10px,4vw,72px) 0 0}
+/* ---------- barra inferior (celular) ---------- */
+.barra{position:fixed;inset:auto 0 0;z-index:25;display:grid;grid-template-columns:repeat(3,1fr);background:var(--verde);color:var(--papel);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--linha-c)}
+.barra>*{height:var(--barra);display:flex;align-items:center;justify-content:center;font:400 .9rem/1 var(--sans);letter-spacing:.04em;text-decoration:none}
+.barra>*+*{border-left:1px solid var(--linha-c)}
+@media (min-width:1000px){.barra{display:none}}
+
+/* ---------- capa ---------- */
+.capa{position:relative;height:calc(100svh - var(--barra) - env(safe-area-inset-bottom));min-height:560px;color:var(--papel);overflow:hidden;background:var(--verde)}
+.capa picture{position:absolute;inset:0}
+.capa img{animation:entra 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes entra{from{transform:scale(1.08);opacity:.2}to{transform:none;opacity:1}}
+.capa::after{content:"";position:absolute;inset:0;background:rgba(18,26,22,.42)}
+.capa .pag{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,8vh,96px);max-width:none}
+.capa .rotulo{color:rgba(246,242,234,.85);margin-bottom:18px}
+.capa h1{font-size:clamp(4rem,15vw,11.5rem);line-height:.86;letter-spacing:-.025em}
+.capa h1 i{font-style:italic;font-weight:300}
+.capa p.sub{margin-top:26px;max-width:26em;font-size:clamp(1rem,1.6vw,1.15rem);color:rgba(246,242,234,.92)}
+.capa .botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.capa .pag>*{animation:sobe .9s .25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.capa .lateral{display:none}
+@media (min-width:1000px){
+  .capa .pag{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:60px}
+  .capa .lateral{display:block;text-align:right;padding-bottom:12px;font:300 .95rem/1.7 var(--sans);color:rgba(246,242,234,.85)}
+}
+.capa .lateral b{display:block;font:300 2.6rem/1 var(--serif);color:var(--papel);margin-bottom:12px}
+
+/* ---------- boas-vindas ---------- */
+.ola{display:grid;gap:clamp(48px,6vw,90px)}
+@media (min-width:1000px){.ola{grid-template-columns:7fr 5fr;align-items:start}}
+.ola blockquote p{font:300 clamp(1.6rem,3.6vw,2.7rem)/1.28 var(--serif);font-style:italic;letter-spacing:-.005em}
+.ola cite{display:block;margin-top:26px;font:400 .9rem/1.4 var(--sans);font-style:normal;letter-spacing:.04em;color:var(--suave)}
+.horas{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.horas div{padding:22px 0}
+.horas div+div{border-left:1px solid var(--linha);padding-left:22px}
+.horas b{display:block;font:300 clamp(2.8rem,6vw,3.8rem)/1 var(--serif);margin-top:10px}
+.atalhos-ola{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--linha)}
+.atalhos-ola a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;min-height:52px;border-bottom:1px solid var(--linha);text-decoration:none;font-weight:400}
+.atalhos-ola a:nth-child(odd){padding-right:16px}
+.atalhos-ola a:nth-child(even){padding-left:16px;border-left:1px solid var(--linha)}
+.atalhos-ola a::after{content:"";width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg);flex:none;opacity:.6}
+.atalhos-ola a:hover{color:var(--oliva)}
+.sol{margin-top:26px;font-size:.98rem;color:var(--suave)}
+.sol b{color:var(--texto);font-weight:400}
+
+/* ---------- o studio ---------- */
+.studio{background:var(--marfim)}
+.panorama{margin:0 calc(var(--mg)*-1) clamp(56px,7vw,110px);aspect-ratio:16/9;overflow:hidden}
+@media (min-width:1000px){.panorama{margin-inline:0;aspect-ratio:21/9}}
+.comodos-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--mg)*-1) clamp(40px,5vw,70px);padding:0 var(--mg)}
+.comodos-nav::-webkit-scrollbar{display:none}
+.comodos-nav a{flex:none;padding:10px 16px;min-height:44px;display:flex;align-items:center;border:1px solid var(--linha);text-decoration:none;font:400 .88rem/1 var(--sans);letter-spacing:.02em;white-space:nowrap}
+.comodos-nav a:hover{border-color:var(--texto)}
+.comodo{display:grid;gap:22px;margin-bottom:clamp(64px,9vw,140px);scroll-margin-top:90px}
+.comodo:last-child{margin-bottom:0}
+.comodo>figure{overflow:hidden;aspect-ratio:3/2;background:var(--areia)}
+.comodo .num{font:300 .85rem/1 var(--sans);letter-spacing:.08em;color:var(--suave)}
+.comodo h3{margin:10px 0 14px;font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:300}
+.comodo p{max-width:30em}
+.comodo .detalhe{margin-top:26px;aspect-ratio:2/3;max-width:200px;overflow:hidden}
+.comodo.vertical>figure{aspect-ratio:2/3;max-height:82vh}
+@media (min-width:900px){
+  .comodo{grid-template-columns:repeat(12,1fr);column-gap:28px;align-items:end}
+  .comodo>figure{grid-column:1/span 8;grid-row:1}
+  .comodo .txt{grid-column:9/span 4;grid-row:1;padding-bottom:8px}
+  .comodo:nth-child(even)>figure{grid-column:5/span 8}
+  .comodo:nth-child(even) .txt{grid-column:1/span 4}
+  .comodo.vertical>figure{grid-column:1/span 5;max-height:none}
+  .comodo.vertical .txt{grid-column:7/span 5}
+  .comodo.vertical:nth-child(even)>figure{grid-column:8/span 5}
+  .comodo.vertical:nth-child(even) .txt{grid-column:1/span 5}
+  .comodo.estreito>figure{grid-column:2/span 6}
+  .comodo.estreito .txt{grid-column:9/span 4}
+  .comodo.estreito:nth-child(even)>figure{grid-column:6/span 6}
+  .comodo.estreito:nth-child(even) .txt{grid-column:1/span 4}
 }
 
-/* ---------- 3. informações essenciais ---------- */
-.essencial{background:var(--areia);padding-block:var(--v) 0}
-.horas{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(20px,4vw,64px);margin-top:clamp(44px,5vw,76px)}
-.horas strong{display:block;font:400 clamp(3.9rem,9.6vw,8.6rem)/1.2 var(--serifa);letter-spacing:-.035em;margin:0 0 4px -.04em;font-variant-numeric:lining-nums}
-.flexivel{margin-top:26px;max-width:34em}
-.livro{margin-top:clamp(52px,7vw,96px);display:grid;gap:40px;padding-top:clamp(36px,4vw,56px);border-top:1px solid var(--linha)}
-.livro dt{margin-bottom:10px}
-.livro dd{font-size:clamp(1.3rem,1.75vw,1.6rem);line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
-.livro dd+dd{margin-top:10px;font:inherit;letter-spacing:0;max-width:24em}
-.livro .acao{margin-top:6px}
-.livro>div{scroll-margin-top:calc(var(--topo) + 28px)}
-.combinados{margin-top:clamp(64px,8vw,120px);background:var(--cal);padding-block:clamp(56px,7vw,112px)}
-.combinados .pag{display:grid;gap:56px}
-.combinados .pag>div{scroll-margin-top:calc(var(--topo) + 28px)}
-.combinados li{padding-block:14px;max-width:31em;border-bottom:1px solid var(--linha)}
-.combinados li:last-child{border:0}
-.combinados h3{margin-bottom:10px}
-.passos{counter-reset:p}
-.passos li{counter-increment:p;display:grid;grid-template-columns:2.6rem 1fr;align-items:baseline}
-.passos li::before{content:counter(p);font:400 1.6rem/1 var(--serifa);color:var(--terra)}
-.combinados .nota{margin-top:18px;max-width:31em}
-@media(min-width:700px){
-  .horas{width:min(100%,62rem)}
-  .livro{grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,72px)}
-  .combinados .pag{grid-template-columns:1.25fr 1fr;column-gap:clamp(40px,8vw,140px)}
-  .combinados .acesso{grid-row:span 2}
+/* ---------- essencial ---------- */
+.blocos{display:grid;border-top:1px solid var(--linha)}
+.bloco{padding:clamp(30px,4vw,52px) 0;border-bottom:1px solid var(--linha);display:grid;gap:16px;scroll-margin-top:84px}
+@media (min-width:900px){.bloco{grid-template-columns:4fr 8fr;column-gap:64px}}
+.bloco h3{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:300}
+.bloco .rotulo{margin-top:8px}
+.dado{font:300 clamp(1.7rem,3.8vw,2.5rem)/1.12 var(--serif);margin-bottom:10px}
+.bloco ol,.bloco ul{list-style:none;display:grid}
+.bloco li{padding:14px 0;border-bottom:1px solid var(--linha);display:grid;grid-template-columns:2.2em 1fr;align-items:baseline}
+.bloco li:last-child{border-bottom:0}
+.bloco ol{counter-reset:p}
+.bloco ol li::before{counter-increment:p;content:counter(p);font:400 1.3rem/1 var(--serif);color:var(--oliva)}
+.bloco ul li::before{content:"";width:12px;height:1px;background:var(--oliva);transform:translateY(-.3em)}
+.nota{margin-top:14px;font-size:.95rem;color:var(--suave);max-width:36em}
+.nota.seguranca{padding:14px 18px;border-left:2px solid var(--oliva);background:var(--marfim);color:var(--texto)}
+
+/* ---------- comodidades ---------- */
+.comodidades{background:var(--verde);color:var(--papel)}
+.comodidades .lede{color:rgba(246,242,234,.9)}
+.grupos{display:grid;border-top:1px solid var(--linha-c)}
+@media (min-width:700px){.grupos{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.grupos{grid-template-columns:repeat(4,1fr)}}
+.grupo{padding:28px 0 30px;border-bottom:1px solid var(--linha-c)}
+@media (min-width:700px){.grupo{padding-right:28px}.grupo:nth-child(even){border-left:1px solid var(--linha-c);padding-left:28px}}
+@media (min-width:1100px){.grupo+.grupo{border-left:1px solid var(--linha-c);padding-left:28px}}
+.grupo h3{font-size:1.9rem;font-weight:300;margin-bottom:16px}
+.grupo li{list-style:none;padding:7px 0;font-size:.98rem;color:rgba(246,242,234,.88)}
+.bom-saber{margin-top:28px;color:rgba(246,242,234,.75);font-size:.98rem}
+.condo{margin-top:clamp(70px,9vw,130px);display:grid;gap:30px;scroll-margin-top:84px}
+@media (min-width:900px){.condo{grid-template-columns:7fr 5fr;column-gap:56px;align-items:center}}
+.condo figure{aspect-ratio:16/10;overflow:hidden}
+.condo h3{margin-bottom:22px;font-size:clamp(2rem,3.6vw,2.8rem);font-weight:300}
+.condo dl{display:grid;border-top:1px solid var(--linha-c)}
+.condo dl div{padding:20px 0;border-bottom:1px solid var(--linha-c)}
+.condo dt{font:400 1.6rem/1.1 var(--serif)}
+.condo dd{margin-top:6px;color:rgba(246,242,234,.82);font-size:.98rem}
+.condo .nota{color:rgba(246,242,234,.7)}
+
+/* ---------- bairro ---------- */
+.bairro{background:var(--marfim)}
+.indicados{display:grid;gap:clamp(48px,6vw,80px)}
+@media (min-width:900px){.indicados{grid-template-columns:1fr 1fr;column-gap:64px}}
+.lista h3{font-size:clamp(1.9rem,3.2vw,2.5rem);font-weight:300;padding-bottom:16px;border-bottom:1px solid var(--texto);scroll-margin-top:84px}
+.lugar{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:16px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.lugar b{font:400 1.4rem/1.2 var(--serif)}
+.lugar span{grid-column:1;font-size:.93rem;color:var(--suave)}
+.lugar a{grid-row:1/span 2;grid-column:2;align-self:center;font-size:.86rem}
+.sos{margin-top:clamp(60px,8vw,110px);display:grid;gap:18px;padding-top:28px;border-top:1px solid var(--linha);scroll-margin-top:84px}
+@media (min-width:900px){.sos{grid-template-columns:4fr 8fr;column-gap:64px}}
+.sos ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sos a{display:block;text-decoration:none;padding:16px 0;border-top:1px solid var(--texto)}
+.sos a b{display:block;font:300 2.6rem/1 var(--serif)}
+.sos a span{font-size:.88rem;color:var(--suave)}
+
+/* ---------- restaurantes ---------- */
+.mesa-sec{background:var(--grafite);color:var(--papel)}
+.mesa-sec .lede{color:rgba(246,242,234,.88);margin-top:24px}
+.mesa-capa{display:grid;gap:30px;margin-bottom:clamp(40px,6vw,80px)}
+@media (min-width:900px){.mesa-capa{grid-template-columns:5fr 7fr;column-gap:56px;align-items:end}}
+.mesa-capa figure{aspect-ratio:3/2;overflow:hidden}
+.abas{position:sticky;top:68px;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--grafite);margin:0 calc(var(--mg)*-1) 20px;padding:12px var(--mg);border-bottom:1px solid var(--linha-c)}
+.abas::-webkit-scrollbar{display:none}
+.abas button{flex:none;padding:10px 16px;min-height:44px;border:1px solid var(--linha-c);font:400 .9rem/1 var(--sans);letter-spacing:.02em;white-space:nowrap}
+.abas button[aria-selected=true]{background:var(--papel);color:var(--grafite);border-color:var(--papel)}
+.cardapio{display:grid;scroll-margin-top:140px}
+.cardapio[hidden]{display:none}
+@media (min-width:900px){.cardapio{grid-template-columns:1fr 1fr;column-gap:64px}}
+.prato{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:26px 0;border-bottom:1px solid var(--linha-c);align-items:baseline}
+.prato b{font:300 clamp(1.8rem,3.4vw,2.4rem)/1.05 var(--serif)}
+.prato i{grid-column:1;font:italic 300 1.15rem/1.3 var(--serif);color:rgba(246,242,234,.82)}
+.prato span{grid-column:1;font-size:.88rem;letter-spacing:.02em;color:rgba(246,242,234,.6)}
+.prato a{grid-row:1/span 3;grid-column:2;align-self:center;font-size:.86rem}
+.mesa-sec .nota{color:rgba(246,242,234,.6);margin-top:30px}
+
+/* ---------- brasília ---------- */
+.mosaico{display:grid;gap:clamp(48px,5vw,64px) 28px}
+@media (min-width:900px){.mosaico{grid-template-columns:repeat(12,1fr)}}
+.passeio>figure{overflow:hidden;background:var(--areia);aspect-ratio:4/3}
+.passeio .legenda{display:grid;grid-template-columns:1fr auto;gap:4px 18px;margin-top:16px;align-items:baseline}
+.passeio h3{font-size:clamp(1.7rem,2.8vw,2.3rem);font-weight:300}
+.passeio p{grid-column:1;font-size:.96rem;color:var(--suave);max-width:30em}
+.passeio a{grid-row:1/span 2;grid-column:2;font-size:.86rem;align-self:start}
+.passeio>figure.duo{display:grid;grid-template-columns:3fr 2fr;gap:10px;background:none;aspect-ratio:auto}
+.duo>div{overflow:hidden;aspect-ratio:3/4}
+@media (min-width:900px){
+  .p0{grid-column:1/-1}.p0>figure{aspect-ratio:21/9}
+  .p1{grid-column:1/span 7}
+  .p2{grid-column:9/span 4;align-self:end}.p2>figure{aspect-ratio:2/3}
+  .p3{grid-column:1/span 6}
+  .p4{grid-column:7/span 6;margin-top:120px}
+  .p5{grid-column:2/span 5}
+  .p6{grid-column:7/span 6;align-self:end}.p6>figure{aspect-ratio:16/7}
+  .p7{grid-column:1/-1}.p7>figure{aspect-ratio:21/9}
 }
+.mais{margin-top:clamp(56px,7vw,100px);display:grid;border-top:1px solid var(--linha);padding-top:12px}
+@media (min-width:900px){.mais{grid-template-columns:4fr 8fr;column-gap:64px;padding-top:28px}}
+.mais h3{padding:12px 0;font-weight:300}
+.poente{position:relative;color:var(--papel);background:var(--verde);overflow:hidden;scroll-margin-top:68px}
+.poente>img{position:absolute;inset:0;object-position:50% 70%}
+.poente::after{content:"";position:absolute;inset:0;background:rgba(20,22,18,.45)}
+.poente .pag{position:relative;z-index:1;min-height:min(92svh,820px);padding-block:clamp(70px,9vw,120px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.poente .hora{font:300 clamp(5rem,18vw,13rem)/.85 var(--serif);letter-spacing:-.03em;margin-top:10px}
+.poente h2{font-size:clamp(2.2rem,5vw,4rem);max-width:12em}
+.poente ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:22px}
 
-/* ---------- 4. como usar ---------- */
-.uso{padding-block:var(--v)}
-.grupos{display:grid;gap:44px;margin-top:clamp(44px,5vw,76px)}
-.grupos h3{padding-bottom:12px;border-bottom:1px solid var(--grafite)}
-.grupos li{padding-block:12px;border-bottom:1px solid var(--linha)}
-.bom-saber{margin-top:clamp(40px,4vw,60px);max-width:34em}
-@media(min-width:700px){.grupos{grid-template-columns:repeat(2,1fr);column-gap:clamp(28px,4vw,64px)}}
-@media(min-width:1100px){.grupos{grid-template-columns:repeat(4,1fr)}}
+/* ---------- pdf ---------- */
+.levar{background:var(--areia)}
+.levar .pag{display:grid;gap:28px;padding-block:clamp(70px,9vw,120px)}
+@media (min-width:900px){.levar .pag{grid-template-columns:7fr 5fr;column-gap:64px;align-items:center}}
+.levar h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+.levar .lede{margin-top:20px}
+.levar .acoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 
-/* ---------- 5. condomínio ---------- */
-.condominio{padding-bottom:var(--v)}
-.condominio .fachada{aspect-ratio:16/8;overflow:hidden;max-height:82svh}
-.condominio .fachada img{object-position:50% 70%}
-.condominio .corpo{display:grid;gap:40px;margin-top:clamp(40px,5vw,72px)}
-.condominio dl div{padding-block:16px;border-bottom:1px solid var(--linha)}
-.condominio dl div:first-child{padding-top:0}
-.condominio dt{font:400 1.45rem/1.25 var(--serifa)}
-.condominio dd{margin:4px 0 0;max-width:28em}
-.condominio .fotos{display:grid;gap:24px;margin-top:clamp(48px,6vw,88px)}
-.condominio .fotos figure{aspect-ratio:16/10;overflow:hidden}
-.condominio figcaption{margin-top:12px;font-size:1rem}
-.condominio .fotos div{display:flex;flex-direction:column}
-@media(min-width:760px){
-  .condominio .corpo{grid-template-columns:1fr 1fr;column-gap:clamp(40px,8vw,140px);align-items:start}
-  .condominio .fotos{grid-template-columns:7fr 5fr;column-gap:clamp(20px,2.4vw,36px);align-items:end}
-}
+/* ---------- contato ---------- */
+.contato{background:var(--verde);color:var(--papel)}
+.contato .pag{display:grid;gap:clamp(40px,5vw,70px)}
+@media (min-width:1000px){.contato .pag{grid-template-columns:1fr 1fr;column-gap:64px;align-items:end}}
+.contato .rotulo,.canal .rotulo{color:rgba(246,242,234,.65)}
+.contato h2{font-size:clamp(2.8rem,8vw,6rem);margin-top:12px}
+.contato .lede{color:rgba(246,242,234,.88);margin-top:24px}
+.canais{display:grid;border-top:1px solid var(--linha-c)}
+.canal{display:grid;gap:4px;padding:22px 0;border-bottom:1px solid var(--linha-c)}
+.canal a{font:300 clamp(1.8rem,4vw,2.4rem)/1.15 var(--serif);text-decoration:none;justify-self:start}
+.canal a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.canal span{font-size:.93rem;color:rgba(246,242,234,.75)}
 
-/* ---------- 6. o bairro ---------- */
-.bairro{background:var(--areia);padding-block:var(--v)}
-.bairro .abre-secao{display:grid;gap:26px}
-.bairro .abre-secao p{max-width:33em}
-.atalhos{position:sticky;top:var(--topo);z-index:5;background:var(--areia);margin-top:36px}
-.atalhos div{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
-.atalhos div::-webkit-scrollbar{display:none}
-.atalhos a{flex:none;padding:10px 0;text-decoration:none;text-underline-offset:.4em}
-.atalhos a:hover,.atalhos a[aria-current]{text-decoration:underline;text-decoration-thickness:1px}
-.lugares{display:grid;gap:64px;margin-top:34px}
-.categoria{scroll-margin-top:calc(var(--topo) + 78px)}
-.categoria h3{font-size:clamp(1.9rem,3vw,2.6rem);padding-bottom:10px;border-bottom:1px solid var(--grafite)}
-.lugar{padding-block:15px;display:grid;grid-template-columns:1fr auto;column-gap:20px;border-bottom:1px solid var(--linha)}
-.lugar b{font-weight:500}
-.lugar p{grid-column:1/-1;margin-top:2px;max-width:30em}
-.lugar .acao{grid-column:2;grid-row:1;align-self:start}
-@media(min-width:760px){
-  .bairro .abre-secao{grid-template-columns:1fr 1fr;align-items:end}
-  .lugares{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(36px,5vw,80px);row-gap:clamp(64px,7vw,104px);margin-top:48px}
-}
-@media(min-width:1180px){.lugares{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.sos{scroll-margin-top:calc(var(--topo) + 78px);margin-top:clamp(80px,9vw,136px);background:var(--porta);color:var(--cal);padding:clamp(28px,3.4vw,52px)}
-.sos dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:18px;margin-top:26px;max-width:46rem}
-.sos dt{font-size:1rem}
-.sos dd a{display:block;font:400 clamp(2.5rem,4.8vw,4.4rem)/1.05 var(--serifa);text-decoration:none;font-variant-numeric:lining-nums}
+footer{background:var(--grafite);color:rgba(246,242,234,.7);font-size:.88rem}
+footer .pag{padding-block:44px;display:grid;gap:12px}
+footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+footer dl{display:grid;gap:4px;margin-top:6px}
+footer dt{display:inline;color:var(--papel)}
+footer dd{display:inline}
 
-/* ---------- 7. Brasília: o céu da foto é o fundo da página ---------- */
-.brasilia{background:var(--ceu)}
-.horizonte{position:relative;padding-top:var(--v)}
-.horizonte .pag{position:relative;z-index:1}
-.horizonte h2{font-size:clamp(2.9rem,9.2vw,9.2rem);line-height:1.08;letter-spacing:-.025em}
-.horizonte p{margin-top:clamp(26px,3.4vw,52px);max-width:25em}
-.horizonte figure{margin-top:-4vw}
-.horizonte img{height:auto;aspect-ratio:1700/1051;mask-image:linear-gradient(to bottom,transparent,#000 14%)}
-.passeios{padding-top:clamp(60px,7vw,110px)}
-.passeios .cab{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:26px}
-.passeios .setas{display:none;gap:26px}
-@media(min-width:700px){.passeios .setas{display:flex}}
-.passeios .setas button{padding:10px 0}
-.passeios .setas button:disabled{opacity:.35;cursor:default}
-.trilho{--g:max(5.5vw,22px,calc((100vw - 1480px)/2 + 5.5vw));display:flex;gap:clamp(18px,2.2vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);padding:0 var(--g) 24px;scrollbar-width:none}
-.trilho::-webkit-scrollbar{display:none}
-.trilho li{flex:none;width:calc(var(--h)*var(--l));max-width:80vw;scroll-snap-align:start;--h:clamp(300px,34vw,500px)}
-.trilho figure{height:var(--h);overflow:hidden}
-.trilho h3{margin:20px 0 6px}
-.trilho p{max-width:25em;margin-bottom:6px}
-.poente{position:relative;margin-top:clamp(80px,10vw,150px);background:#453c33;color:var(--cal);overflow:hidden}
-.poente>img{position:absolute;inset:0;object-position:60% 100%;filter:brightness(.8)}
-.poente .pag{position:relative;min-height:min(92svh,860px);padding-block:clamp(44px,5vw,84px);display:flex;flex-direction:column}
-.poente h3{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.04;max-width:10em}
-.poente p{margin-top:clamp(20px,2.4vw,36px);max-width:24em}
-.poente ul{margin-top:22px;display:grid;gap:14px;justify-items:start}
-
-/* ---------- 8. contato: a porta, outra vez ---------- */
-.contato{display:grid;background:var(--porta);color:var(--cal)}
-.contato figure{height:52svh;overflow:hidden}
-.contato .fala{padding:52px var(--g) 64px;display:flex;flex-direction:column;justify-content:center}
-.contato p{margin-top:clamp(22px,2.4vw,34px);max-width:27em}
-.contato .zap{font:400 clamp(1.5rem,2.2vw,2rem)/1.3 var(--serifa);margin-top:26px;align-self:flex-start}
-.contato small{font-size:1rem;margin-top:12px;color:var(--areia)}
-.contato .portaria{margin-top:34px;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--cal) 30%,transparent);max-width:27em}
-.contato .portaria .rotulo{margin:0;color:var(--areia)}
-.contato .portaria a{font:400 1.45rem/1.3 var(--serifa);text-decoration:none;display:inline-block;padding:6px 0}
-@media(min-width:900px){
-  .contato{grid-template-columns:minmax(0,52fr) minmax(0,48fr);min-height:min(88svh,900px)}
-  .contato figure{height:auto;position:relative}
-  .contato img{position:absolute;inset:0}
-  .contato .fala{padding:64px var(--g) 64px clamp(28px,3.4vw,60px)}
-}
-.rodape{background:var(--porta);color:var(--areia);padding-block:28px 40px;font-size:1rem;border-top:1px solid color-mix(in srgb,var(--cal) 16%,transparent)}
-.rodape .pag{display:grid;gap:10px;max-width:none}
-.rodape details{border:0}
-.rodape summary{display:inline-flex;min-height:44px;align-items:center;cursor:pointer}
-.rodape li{padding:5px 0;max-width:52em}
-
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
+/* ---------- busca e índice ---------- */
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--papel);color:var(--texto)}
+dialog::backdrop{background:rgba(20,22,18,.5)}
+@media (min-width:900px){dialog{width:min(760px,92vw);height:min(80vh,760px);margin:10vh auto auto}}
+.dlg{display:flex;flex-direction:column;height:100%}
+.dlg-topo{display:flex;align-items:center;gap:10px;padding:14px var(--mg);border-bottom:1px solid var(--linha)}
+.dlg-topo input,.dlg-topo p{flex:1;min-width:0;font:300 1.6rem/1.2 var(--serif);border:0;background:none;color:inherit;padding:10px 0;outline:none}
+.dlg-topo input::placeholder{color:var(--taupe)}
+.dlg-topo input::-webkit-search-cancel-button{display:none}
+.fechar{min-width:44px;min-height:44px;font-size:.9rem;letter-spacing:.03em}
+.dlg-corpo{overflow-y:auto;padding:22px var(--mg) 40px;flex:1}
+@media (min-width:900px){.dlg-topo,.dlg-corpo{padding-inline:32px}}
+.sugestoes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 26px}
+.sugestoes button{padding:9px 14px;min-height:40px;border:1px solid var(--linha);font-size:.9rem}
+.sugestoes button:hover{border-color:var(--texto)}
+.resultados{list-style:none;display:grid}
+.resultados a{display:grid;gap:3px;padding:16px 0;border-bottom:1px solid var(--linha);text-decoration:none}
+.resultados a:hover b,.resultados a:focus b{color:var(--oliva)}
+.resultados b{font:400 1.35rem/1.2 var(--serif)}
+.resultados span{font-size:.92rem;color:var(--suave)}
+.vazio{color:var(--suave);padding:16px 0}
+.indice-lista{list-style:none;display:grid}
+.indice-lista a{display:block;padding:14px 0;border-bottom:1px solid var(--linha);font:300 clamp(1.8rem,7vw,2.4rem)/1.1 var(--serif);text-decoration:none}
 </style>
 </head>
 <body>
 
+<a class="sr" href="#boas-vindas">Ir para o conteúdo</a>
+
 <header class="topo" id="topo">
-  <a class="marca" href="#inicio" data-t="nome"></a>
-  <nav aria-label="Seções do guia">
-    <a href="#studio">O Studio</a>
-    <a href="#essencial">Essencial</a>
-    <a href="#uso">Como usar</a>
-    <a href="#condominio">Condomínio</a>
-    <a href="#bairro">Bairro</a>
-    <a href="#brasilia">Brasília</a>
-    <a href="#contato">Contato</a>
-  </nav>
-  <button class="abre" id="abre-indice" type="button" aria-haspopup="dialog">Índice</button>
+  <div class="pag">
+    <a class="marca" href="#inicio" data-t="nome">Studio Villa Verde</a>
+    <nav aria-label="Seções">
+      <a href="#studio">O Studio</a>
+      <a href="#essencial">Essencial</a>
+      <a href="#comodidades">Comodidades</a>
+      <a href="#bairro">Bairro</a>
+      <a href="#restaurantes">Restaurantes</a>
+      <a href="#brasilia">Brasília</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="acoes">
+      <button type="button" class="abre-busca" aria-haspopup="dialog">Buscar</button>
+      <a class="pdf-topo" href="guia-studio-villa-verde.pdf" download>PDF</a>
+    </div>
+  </div>
 </header>
 
-<dialog class="indice" id="indice" aria-label="Índice do guia">
-  <div class="barra"><span data-t="nome"></span><button type="button" id="fecha-indice">Fechar</button></div>
-  <ul>
-    <li><a href="#studio"><b>O Studio</b><span>Cada canto, em fotos</span></a></li>
-    <li><a href="#essencial"><b>Informações essenciais</b><span>Chegada, horários, garagem e regras</span></a></li>
-    <li><a href="#uso"><b>Como usar</b><span>Equipamentos e enxoval</span></a></li>
-    <li><a href="#condominio"><b>Condomínio</b><span>Portaria, conveniência e garagem</span></a></li>
-    <li><a href="#bairro"><b>Pelo bairro</b><span>Mercados, cafés, restaurantes e bares</span></a></li>
-    <li><a href="#brasilia"><b>Descubra Brasília</b><span>Passeios e pôr do sol</span></a></li>
-    <li><a href="#contato"><b>Contato</b><span>Fale com a anfitriã</span></a></li>
-  </ul>
-  <nav class="rapido" aria-label="Acesso rápido"><a href="#chegada">Chegada</a><a href="#wifi">Wi-Fi</a><a href="#regras">Regras</a><a href="#saida">Antes de sair</a></nav>
-</dialog>
+<nav class="barra" aria-label="Acesso rápido">
+  <button type="button" class="abre-busca" aria-haspopup="dialog">Buscar</button>
+  <button type="button" id="abre-indice" aria-haspopup="dialog">Índice</button>
+  <a href="#contato">Contato</a>
+</nav>
 
 <main>
-  <section class="abertura" id="inicio">
-    <div class="vao"><img src="fotos/porta.jpg" alt="Porta do studio entreaberta, com a fechadura eletrônica, e o quarto ao fundo" width="1333" height="2000" fetchpriority="high"></div>
-    <div class="fala">
-      <h1>Boas-vindas ao <span data-t="nome"></span></h1>
-      <blockquote><p data-t="boasVindas"></p><cite>Lucy Magalhães, anfitriã</cite></blockquote>
-      <div class="horario"><p><b data-t="checkin"></b><span>check-in</span></p><p><b data-t="checkout"></b><span>check-out</span></p></div>
-      <nav class="rapido" aria-label="Acesso rápido"><a href="#chegada">Chegada</a><a href="#wifi">Wi-Fi</a><a href="#regras">Regras</a><a href="#saida">Antes de sair</a><a href="#contato">Contato</a></nav>
-      <p class="sol">Hoje o sol se põe às <span class="hora-sol"></span> em Brasília. <a class="acao" href="#poente">Onde ver</a></p>
+<section class="capa" id="inicio">
+  <picture>
+    <source media="(max-width: 700px)" srcset="fotos/capa-m.jpg" width="1100" height="1650">
+    <img src="fotos/capa.jpg" alt="Cama de casal com enxoval branco e almofada terracota, sob quadros de folhagens e a luz quente das arandelas" width="2000" height="1334" fetchpriority="high">
+  </picture>
+  <div class="pag">
+    <div class="texto">
+      <p class="rotulo">Sudoeste, Brasília</p>
+      <h1>Studio<br><i>Villa Verde</i></h1>
+      <p class="sub">Tudo o que você precisa para a sua estadia: o studio, a chegada, o bairro e a cidade.</p>
+      <div class="botoes">
+        <button type="button" class="botao cheio abre-busca" aria-haspopup="dialog">Buscar no guia</button>
+        <a class="botao vazado" href="guia-studio-villa-verde.pdf" download>Baixar em PDF</a>
+      </div>
     </div>
-  </section>
+    <p class="lateral">Check-in a partir das<b data-t="checkin">15h</b>Check-out até as<b data-t="checkout">12h</b></p>
+  </div>
+</section>
 
-  <section class="studio pag" id="studio">
-    <h2>O Studio</h2>
-    <p class="intro">Moderno, com enxoval completo, vaga de garagem e ótima localização no Sudoeste. Recebe até cinco hóspedes.</p>
-    <figure class="panorama"><img src="fotos/studio.jpg" alt="Vista do studio inteiro: cozinha à esquerda, mesa posta em primeiro plano, cama e sofá ao fundo, junto à janela" width="1900" height="1068" loading="lazy"></figure>
-  </section>
-
-  <section class="essencial" id="essencial">
-    <div class="pag">
-      <h2>Informações essenciais</h2>
-      <div class="horas" id="horas"></div>
-      <p class="flexivel" data-t="flexivel"></p>
-      <dl class="livro" id="livro"></dl>
+<section class="secao" id="boas-vindas" aria-labelledby="t-ola">
+  <div class="pag ola">
+    <div>
+      <h2 class="sr" id="t-ola">Boas-vindas</h2>
+      <blockquote><p id="boas-vindas-txt"></p><cite>Lucy Magalhães, anfitriã</cite></blockquote>
     </div>
-    <div class="combinados"><div class="pag" id="combinados"></div></div>
-  </section>
+    <div>
+      <div class="horas">
+        <div><span class="rotulo">Check-in a partir das</span><b data-t="checkin"></b></div>
+        <div><span class="rotulo">Check-out até as</span><b data-t="checkout"></b></div>
+      </div>
+      <nav class="atalhos-ola" aria-label="Dúvidas mais comuns">
+        <a href="#chegada">Chegada</a>
+        <a href="#wifi">Wi-Fi</a>
+        <a href="#garagem">Garagem</a>
+        <a href="#regras">Regras</a>
+        <a href="#saida">Antes de sair</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <p class="sol">Hoje o sol se põe às <b class="hora-sol"></b> em Brasília. <a href="#poente">Onde ver</a></p>
+    </div>
+  </div>
+</section>
 
-  <section class="uso pag" id="uso">
-    <h2>Como usar o studio</h2>
-    <p class="intro">Nada aqui pede instruções especiais. Se surgir alguma dúvida, fale com a anfitriã.</p>
+<section class="studio secao" id="studio" aria-labelledby="t-studio">
+  <div class="pag">
+    <div class="cab">
+      <h2 id="t-studio">Conheça<br>o Studio</h2>
+      <p class="lede">Um studio compacto e completo: cama de casal, sofá-cama, cozinha equipada e banheiro, com madeira, luz quente e enxoval branco.</p>
+    </div>
+    <figure class="panorama"><img src="fotos/visao.jpg" alt="Vista geral do studio: cozinha à esquerda, cama ao fundo, TV na coluna, sofá e mesa posta" loading="lazy" width="1800" height="1012"></figure>
+    <nav class="comodos-nav" id="comodos-nav" aria-label="Ambientes do studio"></nav>
+    <div id="comodos"></div>
+  </div>
+</section>
+
+<section class="essencial secao" id="essencial" aria-labelledby="t-ess">
+  <div class="pag">
+    <div class="cab">
+      <h2 id="t-ess">Informações<br>essenciais</h2>
+      <p class="lede">Da chegada à saída, o que você precisa saber para aproveitar a estadia sem preocupação.</p>
+    </div>
+    <div class="blocos">
+      <div class="bloco" id="chegada">
+        <div><h3>Chegada</h3><p class="rotulo">Passo a passo</p></div>
+        <div><ol id="lista-chegada"></ol>
+          <p class="nota seguranca">Por segurança, senhas e códigos nunca aparecem neste guia. Eles são enviados por mensagem.</p></div>
+      </div>
+      <div class="bloco" id="horarios">
+        <div><h3>Horários</h3></div>
+        <div><p class="dado">Check-in a partir das <span data-t="checkin"></span>, check-out até as <span data-t="checkout"></span>.</p><p class="nota" data-t="flexivel"></p></div>
+      </div>
+      <div class="bloco" id="endereco">
+        <div><h3>Endereço</h3></div>
+        <div><p class="dado" data-t-end="linhas"></p><p class="nota" data-t-end="nota"></p><a class="link" id="mapa-end" target="_blank" rel="noopener">Abrir no mapa</a></div>
+      </div>
+      <div class="bloco" id="wifi">
+        <div><h3>Wi-Fi</h3><p class="rotulo">Nome da rede</p></div>
+        <div><p class="dado" id="wifi-rede"></p><p class="nota" id="wifi-nota"></p></div>
+      </div>
+      <div class="bloco" id="garagem">
+        <div><h3>Garagem</h3></div>
+        <div><p class="dado" id="garagem-vaga"></p><p class="nota" id="garagem-nota"></p></div>
+      </div>
+      <div class="bloco" id="regras">
+        <div><h3>Regras da casa</h3></div>
+        <div><ul id="lista-regras"></ul></div>
+      </div>
+      <div class="bloco" id="saida">
+        <div><h3>Antes de sair</h3><p class="rotulo">No dia do check-out</p></div>
+        <div><ul id="lista-saida"></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="comodidades secao" id="comodidades" aria-labelledby="t-com">
+  <div class="pag">
+    <div class="cab">
+      <h2 id="t-com">Comodidades</h2>
+      <p class="lede">O que o studio oferece e como o condomínio funciona.</p>
+    </div>
     <div class="grupos" id="grupos"></div>
-    <p class="bom-saber suave" data-t="bomSaber"></p>
-  </section>
+    <p class="bom-saber" data-t="bomSaber"></p>
+    <div class="condo" id="condominio">
+      <figure><img src="fotos/villa-verde.jpg" alt="Fachada do condomínio Villa Verde, no Sudoeste" loading="lazy" width="1500" height="844"></figure>
+      <div>
+        <h3>O condomínio</h3>
+        <dl id="condo"></dl>
+        <p class="nota" data-t="semLazer"></p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section class="condominio" id="condominio">
-    <figure class="fachada"><img src="fotos/villa-verde.jpg" alt="Entrada do condomínio Villa Verde, com prédios brancos, palmeiras e gramado sob céu azul" width="1500" height="844" loading="lazy"></figure>
-    <div class="pag">
-      <div class="corpo">
-        <div><h2>O condomínio</h2><p class="intro">O studio fica no Villa Verde, na Quadra Mista 6 do Sudoeste.</p></div>
-        <div><dl id="condo"></dl><p class="suave" data-t="semLazer" style="margin-top:20px"></p></div>
-      </div>
-      <div class="fotos">
-        <div><figure><img src="fotos/conveniencia.jpg" alt="Loja de conveniência do condomínio, com geladeiras de bebidas e prateleiras" width="1500" height="843" loading="lazy"></figure><figcaption class="suave">A loja de conveniência, aberta 24 horas.</figcaption></div>
-        <div><figure><img src="fotos/garagem.jpg" alt="Garagem coberta do condomínio" width="1500" height="843" loading="lazy"></figure><figcaption class="suave">A garagem coberta.</figcaption></div>
-      </div>
+<section class="bairro secao" id="bairro" aria-labelledby="t-bairro">
+  <div class="pag">
+    <div class="cab">
+      <h2 id="t-bairro">Locais<br>indicados</h2>
+      <p class="lede">O Sudoeste se organiza em quadras comerciais, as CLSW, e residenciais, as SQSW. O SIG fica do outro lado do Parque da Cidade.</p>
     </div>
-  </section>
+    <div class="indicados" id="indicados"></div>
+    <div class="sos" id="emergencia">
+      <div><h3>Emergência</h3><p class="rotulo">Ligação gratuita</p></div>
+      <ul>
+        <li><a href="tel:192"><b>192</b><span>SAMU</span></a></li>
+        <li><a href="tel:193"><b>193</b><span>Bombeiros</span></a></li>
+        <li><a href="tel:190"><b>190</b><span>Polícia</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <section class="bairro" id="bairro">
-    <div class="pag">
-      <div class="abre-secao">
-        <h2>Pelo bairro</h2>
-        <p>Indicações da casa para o dia a dia. No Sudoeste, o endereço já ensina o caminho: CLSW é o comércio local, SQSW são as superquadras. O SIG, o setor vizinho, também tem boas mesas.</p>
+<section class="mesa-sec secao" id="restaurantes" aria-labelledby="t-rest">
+  <div class="pag">
+    <div class="mesa-capa">
+      <div>
+        <h2 id="t-rest">Restaurantes<br>e bares</h2>
+        <p class="lede">Indicações de quem conhece o bairro, para jantar sem pressa, pedir uma pizza ou terminar o dia num bom happy hour.</p>
       </div>
+      <figure><img src="fotos/mesa-detalhe.jpg" alt="" loading="lazy" width="1500" height="1000"></figure>
     </div>
-    <nav class="atalhos" aria-label="Categorias do bairro"><div class="pag" id="atalhos"></div></nav>
-    <div class="pag">
-      <div class="lugares" id="lugares"></div>
-      <div class="sos" id="emergencia"><h3>Em uma emergência</h3>
-        <dl><div><dt>Samu</dt><dd><a href="tel:192">192</a></dd></div><div><dt>Bombeiros</dt><dd><a href="tel:193">193</a></dd></div><div><dt>Polícia</dt><dd><a href="tel:190">190</a></dd></div></dl>
-      </div>
-    </div>
-  </section>
+    <div class="abas" role="tablist" aria-label="Categorias" id="abas"></div>
+    <div id="paineis"></div>
+    <p class="nota">Horários e cardápios mudam: confira no mapa antes de sair.</p>
+  </div>
+</section>
 
-  <section class="brasilia" id="brasilia">
-    <div class="horizonte">
-      <div class="pag"><h2>Descubra Brasília</h2><p>Uma cidade desenhada para ser vista com céu em volta. Reserve uma manhã para a arquitetura e um fim de tarde para o lago.</p></div>
-      <figure><img src="fotos/itamaraty2.jpg" alt="Canto dos arcos de concreto do Palácio Itamaraty contra o céu claro" width="1700" height="1051" loading="lazy"></figure>
+<section class="brasilia secao" id="brasilia" aria-labelledby="t-bsb">
+  <div class="pag">
+    <div class="cab">
+      <h2 id="t-bsb">Descubra<br>Brasília</h2>
+      <p class="lede">A cidade de Lucio Costa e Oscar Niemeyer, a poucos minutos do Sudoeste. Uma seleção para conhecer com calma.</p>
     </div>
-    <div class="passeios">
-      <div class="pag cab"><h3>Para conhecer</h3><div class="setas"><button type="button" id="ant">Anterior</button><button type="button" id="prox">Próximo</button></div></div>
-      <ul class="trilho" id="trilho" tabindex="0" aria-label="Passeios e pontos turísticos"></ul>
+    <div class="mosaico" id="mosaico"></div>
+    <div class="mais">
+      <h3>Mais para conhecer</h3>
+      <div id="mais-passeios"></div>
     </div>
-    <div class="poente" id="poente">
-      <img src="fotos/poente.jpg" alt="Pôr do sol no Lago Paranoá, visto da Ermida Dom Bosco" loading="lazy" width="1700" height="1275">
-      <div class="pag">
-        <h3>Hoje, o sol se põe às <span class="hora-sol"></span></h3>
-        <p>Chegue meia hora antes e fique um pouco depois. É quando o céu muda de cor. Três lugares para ver:</p>
-        <ul id="poente-lista"></ul>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section class="contato" id="contato">
-    <figure><img src="fotos/mesa-posta.jpg" alt="Mesa de vidro posta para dois, com croissant, suco e taças de vinho" loading="lazy" width="1600" height="1066"></figure>
-    <div class="fala">
-      <h2>Fale com a anfitriã</h2>
-      <p>O atendimento é feito pelo chat da plataforma, <span data-t="atendimento"></span>. Em caso de urgência, fale com <span data-t="anfitria"></span> pelo WhatsApp, até as 22h.</p>
-      <a class="acao zap" id="zap" target="_blank" rel="noopener">Conversar no WhatsApp</a>
-      <small id="zap-n"></small>
-      <div class="portaria"><p class="rotulo">Portaria do condomínio, 24 horas</p><a id="portaria"></a></div>
+<section class="poente" id="poente" aria-labelledby="t-poente">
+  <img src="fotos/bsb-poente.jpg" alt="O Congresso Nacional em silhueta contra o céu alaranjado do pôr do sol" loading="lazy" width="1800" height="1351">
+  <div class="pag">
+    <div>
+      <p class="rotulo" style="color:rgba(246,242,234,.85)">Pôr do sol hoje em Brasília</p>
+      <p class="hora hora-sol"></p>
     </div>
-  </section>
+    <div>
+      <h2 id="t-poente">O céu de Brasília merece uma pausa no fim do dia.</h2>
+      <ul id="poente-lista"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="levar" id="pdf" aria-labelledby="t-pdf">
+  <div class="pag">
+    <div>
+      <h2 id="t-pdf">Leve o guia<br>com você</h2>
+      <p class="lede">A versão em PDF tem as mesmas informações deste site, para consultar mesmo sem internet.</p>
+    </div>
+    <div class="acoes">
+      <a class="botao escuro" href="guia-studio-villa-verde.pdf" download>Baixar o guia em PDF</a>
+      <span class="rotulo">PDF para celular ou impressão</span>
+    </div>
+  </div>
+</section>
+
+<section class="contato secao" id="contato" aria-labelledby="t-contato">
+  <div class="pag">
+    <div>
+      <p class="rotulo">Anfitriã</p>
+      <h2 id="t-contato">Fale com<br>a Lucy</h2>
+      <p class="lede">O atendimento é pelo chat da plataforma. Para urgências, chame no WhatsApp, <span data-t="atendimento"></span>.</p>
+    </div>
+    <div class="canais">
+      <div class="canal"><span class="rotulo">WhatsApp</span><a id="zap" target="_blank" rel="noopener"></a><span>Atendimento <span data-t="atendimento"></span>.</span></div>
+      <div class="canal"><span class="rotulo">Portaria do condomínio, 24 horas</span><a id="portaria"></a></div>
+      <div class="canal"><span class="rotulo">Emergência</span><span>SAMU 192, Bombeiros 193, Polícia 190.</span></div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer class="rodape"><div class="pag">
-  <p>Guia do hóspede do <span data-t="nome"></span>.</p>
-  <details><summary>Créditos das fotografias</summary><ul id="creditos"></ul></details>
-</div></footer>
+<footer>
+  <div class="pag">
+    <p>Guia do hóspede do Studio Villa Verde.</p>
+    <details><summary>Créditos das fotografias</summary><dl id="creditos"></dl></details>
+  </div>
+</footer>
+
+<dialog id="busca" aria-label="Buscar no guia">
+  <div class="dlg">
+    <div class="dlg-topo">
+      <label class="sr" for="q">O que você procura?</label>
+      <input id="q" type="search" placeholder="O que você procura?" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="fechar" data-fecha>Fechar</button>
+    </div>
+    <div class="dlg-corpo">
+      <p class="rotulo">Mais procurados</p>
+      <div class="sugestoes" id="sugestoes"></div>
+      <ul class="resultados" id="resultados" aria-live="polite"></ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="indice" aria-label="Índice">
+  <div class="dlg">
+    <div class="dlg-topo"><p>Índice</p><button type="button" class="fechar" data-fecha>Fechar</button></div>
+    <div class="dlg-corpo">
+      <ul class="indice-lista">
+        <li><a href="#boas-vindas">Boas-vindas</a></li>
+        <li><a href="#studio">O Studio</a></li>
+        <li><a href="#essencial">Informações essenciais</a></li>
+        <li><a href="#comodidades">Comodidades</a></li>
+        <li><a href="#bairro">Locais indicados</a></li>
+        <li><a href="#restaurantes">Restaurantes e bares</a></li>
+        <li><a href="#brasilia">Descubra Brasília</a></li>
+        <li><a href="#pdf">Guia em PDF</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+</dialog>
 
 <script src="conteudo.js"></script>
 <script>
-{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapa=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-const noMapa=(q,nome)=>q?`<a class="acao" href="${mapa(q)}" target="_blank" rel="noopener" aria-label="Ver ${esc(nome)} no mapa">Ver no mapa</a>`:'';
+const noMapa=(q,nome)=>q?`<a class="link" href="${mapa(q)}" target="_blank" rel="noopener" aria-label="Ver ${esc(nome)} no mapa">Mapa</a>`:'';
 const G=GUIA;
 
 $$('[data-t]').forEach(e=>e.textContent=G[e.dataset.t]);
+$$('[data-t-end]').forEach(e=>e.textContent=G.endereco[e.dataset.tEnd]);
+$('#boas-vindas-txt').textContent=G.boasVindas;
+$('#mapa-end').href=mapa(G.endereco.mapa);
+$('#wifi-rede').textContent=G.wifi.rede; $('#wifi-nota').textContent=G.wifi.nota;
+$('#garagem-vaga').textContent=G.garagem.vaga; $('#garagem-nota').textContent=G.garagem.nota;
+const li=a=>a.map(x=>`<li><span>${esc(x)}</span></li>`).join('');
+$('#lista-chegada').innerHTML=li(G.chegada); $('#lista-regras').innerHTML=li(G.regras); $('#lista-saida').innerHTML=li(G.saida);
 
 /* pôr do sol, sempre no horário de Brasília */
 const bsb=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,+p.value]));
@@ -412,63 +606,109 @@ const porDoSol=(a,m,d,lat=-15.79,lon=-47.93,fuso=-3)=>{
   const min=Math.round(720-4*(lon-ha)-eq+fuso*60);
   return Math.floor(min/60)+'h'+String(min%60).padStart(2,'0');
 };
-const sol=porDoSol(bsb.year,bsb.month,bsb.day);
-$$('.hora-sol').forEach(e=>e.textContent=sol);
+$$('.hora-sol').forEach(e=>e.textContent=porDoSol(bsb.year,bsb.month,bsb.day));
+$('#poente-lista').innerHTML=G.poente.map(([n,q])=>`<li><a class="link" href="${mapa(q)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('');
 
 /* o studio */
-$('#studio').insertAdjacentHTML('beforeend',`<nav class="por-comodo" aria-label="Ambientes">${G.studio.map((c,i)=>`<a class="acao" href="#ambiente-${i+1}">${esc(c.nome)}</a>`).join('')}</nav>`+G.studio.map((c,i)=>`<article class="comodo" id="ambiente-${i+1}"><figure><img src="fotos/${c.foto}" alt="${esc(c.alt)}" loading="lazy" width="1600" height="1066"></figure><div><h3>${esc(c.nome)}</h3><p>${esc(c.texto)}</p>${c.foto2?`<figure class="detalhe"><img src="fotos/${c.foto2}" alt="${esc(c.alt2)}" loading="lazy" width="1500" height="1000"></figure>`:''}</div></article>`).join(''));
+$('#comodos-nav').innerHTML=G.studio.map((c,i)=>`<a href="#ambiente-${i+1}">${esc(c.nome)}</a>`).join('');
+$('#comodos').innerHTML=G.studio.map((c,i)=>{
+  const vert=c.h>c.w, estreito=!vert&&c.w<1200;
+  return `<article class="comodo${vert?' vertical':''}${estreito?' estreito':''}" id="ambiente-${i+1}">
+  <figure><img src="fotos/${c.foto}" alt="${esc(c.alt)}" loading="lazy" width="${c.w}" height="${c.h}"></figure>
+  <div class="txt"><span class="num">${String(i+1).padStart(2,'0')} de ${String(G.studio.length).padStart(2,'0')}</span><h3>${esc(c.nome)}</h3><p>${esc(c.texto)}</p>${c.foto2?`<figure class="detalhe"><img src="fotos/${c.foto2}" alt="${esc(c.alt2)}" loading="lazy" width="900" height="1350"></figure>`:''}</div>
+  </article>`}).join('');
 
-/* informações essenciais */
-$('#horas').innerHTML=[['Check-in, a partir das',G.checkin],['Check-out, até as',G.checkout]].map(([n,h])=>`<div><p>${n}</p><strong>${esc(h)}</strong></div>`).join('');
-$('#livro').innerHTML=
-`<div><dt class="suave">Endereço</dt><dd>${esc(G.endereco.linhas)}</dd><dd>${esc(G.endereco.nota)}</dd><dd><a class="acao" href="${mapa(G.endereco.mapa)}" target="_blank" rel="noopener">Abrir no mapa</a></dd></div>
-<div id="wifi"><dt class="suave">Wi-Fi</dt><dd>Rede ${esc(G.wifi.rede)}</dd><dd>${esc(G.wifi.nota)}</dd></div>
-<div id="garagem"><dt class="suave">Garagem</dt><dd>${esc(G.garagem.vaga)}</dd><dd>${esc(G.garagem.nota)}</dd></div>`;
-const lista=(id,h,a)=>`<div id="${id}"><h3>${h}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-$('#combinados').innerHTML=`<div class="acesso" id="chegada"><h3>Na chegada</h3><ol class="passos">${G.chegada.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol><p class="nota suave">Por segurança, senhas e códigos nunca são publicados neste guia.</p></div>`+lista('regras','Regras da casa',G.regras)+lista('saida','Antes de sair',G.saida);
+/* comodidades e condomínio */
+$('#grupos').innerHTML=G.uso.map(g=>`<div class="grupo"><h3>${esc(g.titulo)}</h3><ul>${g.itens.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+$('#condo').innerHTML=G.condominio.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');
 
-/* como usar e condomínio */
-$('#grupos').innerHTML=G.uso.map(g=>`<div><h3>${esc(g.titulo)}</h3><ul>${g.itens.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-$('#condo').innerHTML=G.condominio.map(([n,d])=>`<div><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join('');
+/* bairro */
+const lugar=([n,e,d,q])=>`<div class="lugar"><b>${esc(n)}</b><span>${esc([e,d].filter(Boolean).join('. ').replace(/\.\./g,'.'))}</span>${noMapa(q,n)}</div>`;
+const doBairro=['mercados','cafes'], daMesa=['restaurantes','pizzarias','hamburguerias','bares'];
+$('#indicados').innerHTML=G.bairro.filter(c=>doBairro.includes(c.id)).map(c=>`<div class="lista"><h3 id="${c.id}">${esc(c.nome)}</h3>${c.lugares.map(lugar).join('')}</div>`).join('');
 
-/* o bairro */
-$('#atalhos').innerHTML=G.bairro.map(b=>`<a href="#${b.id}">${esc(b.nome)}</a>`).join('')+'<a href="#emergencia">Emergência</a>';
-$('#lugares').innerHTML=G.bairro.map(b=>`<article class="categoria" id="${b.id}"><h3>${esc(b.nome)}</h3>${b.lugares.map(([n,e,d,q])=>`<div class="lugar"><b>${esc(n)}</b>${noMapa(q,n)}<p>${[e,d].filter(Boolean).map(esc).join('. ').replace(/\.\./g,'.')}</p></div>`).join('')}</article>`).join('');
+/* restaurantes, em abas */
+const cats=G.bairro.filter(c=>daMesa.includes(c.id));
+$('#abas').innerHTML=cats.map((c,i)=>`<button type="button" role="tab" id="aba-${c.id}" aria-controls="${c.id}" aria-selected="${i==0}" tabindex="${i==0?0:-1}">${esc(c.nome)}</button>`).join('');
+$('#paineis').innerHTML=cats.map((c,i)=>`<div class="cardapio" role="tabpanel" id="${c.id}" aria-labelledby="aba-${c.id}"${i?' hidden':''}>${c.lugares.map(([n,e,d,q])=>`<div class="prato"><b>${esc(n)}</b>${d?`<i>${esc(d.replace(/\.$/,''))}</i>`:''}<span>${esc(e)}</span>${noMapa(q,n)}</div>`).join('')}</div>`).join('');
+const abrirAba=id=>{$$('#abas [role=tab]').forEach(b=>{const s=b.getAttribute('aria-controls')==id;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});$$('#paineis [role=tabpanel]').forEach(p=>p.hidden=p.id!=id)};
+$('#abas').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)abrirAba(b.getAttribute('aria-controls'))});
+$('#abas').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const t=$$('#abas [role=tab]'),i=t.indexOf(document.activeElement),n=t[(i+(e.key=='ArrowRight'?1:t.length-1))%t.length];n.focus();abrirAba(n.getAttribute('aria-controls'))});
 
-/* Brasília */
-$('#trilho').innerHTML=G.passeios.map(p=>`<li style="--l:${+p.l}"><figure><img src="fotos/${p.foto}" alt="${esc(p.nome)}" loading="lazy"></figure><h3>${esc(p.nome)}</h3><p>${esc(p.texto)}</p>${noMapa(p.mapa,p.nome)}</li>`).join('');
-$('#poente-lista').innerHTML=G.poente.map(([n,q])=>`<li><a class="acao" href="${mapa(q)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('');
+/* brasília */
+$('#mosaico').innerHTML=G.passeios.map((p,i)=>`<article class="passeio p${i}">
+  ${p.foto2?`<figure class="duo"><div><img src="fotos/${p.foto}" alt="${esc(p.alt)}" loading="lazy" width="${p.w}" height="${p.h}"></div><div><img src="fotos/${p.foto2}" alt="${esc(p.alt2)}" loading="lazy" width="1400" height="936"></div></figure>`
+  :`<figure><img src="fotos/${p.foto}" alt="${esc(p.alt)}" loading="lazy" width="${p.w}" height="${p.h}"></figure>`}
+  <div class="legenda"><h3>${esc(p.nome)}</h3><p>${esc(p.texto)}</p><a class="link" href="${mapa(p.mapa)}" target="_blank" rel="noopener" aria-label="Como chegar: ${esc(p.nome)}">Como chegar</a></div></article>`).join('');
+$('#mais-passeios').innerHTML=G.maisPasseios.map(([n,d,q])=>lugar([n,'',d,q])).join('');
 
-/* contato e rodapé */
-$('#zap').href=`https://wa.me/${G.whatsapp.numero}?text=${encodeURIComponent(G.whatsapp.mensagem)}`;
-$('#zap-n').textContent=G.whatsapp.exibicao;
-const po=$('#portaria');po.href='tel:'+G.portaria.numero;po.textContent=G.portaria.exibicao;
-$('#creditos').innerHTML=G.creditos.map(([n,d])=>`<li>${esc(n)}: ${esc(d)}</li>`).join('');
+/* contato */
+const zap=$('#zap'); zap.textContent=G.whatsapp.exibicao; zap.href=`https://wa.me/${G.whatsapp.numero}?text=${encodeURIComponent(G.whatsapp.mensagem)}`;
+const port=$('#portaria'); port.textContent=G.portaria.exibicao; port.href='tel:'+G.portaria.numero;
+$('#creditos').innerHTML=G.creditos.map(([a,b])=>`<div><dt>${esc(a)}:</dt> <dd>${esc(b)}</dd></div>`).join('');
 
-/* ---- interações ---- */
-const trilho=$('#trilho'),ant=$('#ant'),prox=$('#prox');
-const anda=d=>{const li=[...trilho.children],g=parseFloat(getComputedStyle(trilho).paddingLeft),x=trilho.scrollLeft+g;
-  const pos=li.map(e=>e.offsetLeft-trilho.offsetLeft);
-  const alvo=d>0?pos.find(p=>p>x+8):pos.filter(p=>p<x-8).pop();
-  if(alvo!=null)trilho.scrollTo({left:alvo-g,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-const pontas=()=>{ant.disabled=trilho.scrollLeft<8;prox.disabled=trilho.scrollLeft+trilho.clientWidth>trilho.scrollWidth-8};
-ant.onclick=()=>anda(-1);prox.onclick=()=>anda(1);
-trilho.addEventListener('scroll',pontas,{passive:true});addEventListener('resize',pontas);pontas();
-trilho.addEventListener('keydown',e=>{if(e.target===trilho&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();anda(e.key==='ArrowRight'?1:-1)}});
-
-const ind=$('#indice');
-$('#abre-indice').onclick=()=>ind.showModal();$('#fecha-indice').onclick=()=>ind.close();
-ind.addEventListener('click',e=>{if(e.target.closest('a'))ind.close()});
-
+/* topo claro depois da capa; seção atual no menu */
 const topo=$('#topo');
-new IntersectionObserver(([e])=>topo.classList.toggle('claro',!e.isIntersecting),{rootMargin:'-61px 0px 0px'}).observe($('#inicio'));
-const marca=(links,faixa)=>{const m=new Map(links.map(a=>[$(a.getAttribute('href')),a]));
-  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=m.get(e.target);a.setAttribute('aria-current','true');
-    const c=a.parentElement;if(c.id==='atalhos')c.scrollTo({left:a.offsetLeft-c.offsetLeft-40})}}),{rootMargin:faixa});
-  m.forEach((_,s)=>o.observe(s));return o};
-marca($$('.topo nav a'),'-45% 0px -50%');
-marca($$('#atalhos a'),'-30% 0px -65%');
-}
+new IntersectionObserver(([e])=>topo.classList.toggle('claro',!e.isIntersecting),{rootMargin:'-70px 0px 0px'}).observe($('#inicio'));
+const links=$$('.topo nav a');
+const vis=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.getAttribute('href')=='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});
+['studio','essencial','comodidades','bairro','restaurantes','brasilia','contato'].forEach(id=>vis.observe(document.getElementById(id)));
+
+/* ---------- busca ---------- */
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const palavras={mercados:'mercado supermercado farmacia remedio drogaria compras',cafes:'cafe padaria pao cafeteria cafe da manha',restaurantes:'restaurante comer jantar almoco comida',pizzarias:'pizza pizzaria restaurante comer jantar',hamburguerias:'hamburguer burger lanche restaurante comer',bares:'bar chope cerveja drink happy hour beber'};
+const ix=[
+  {t:'Check-in e check-out',d:`Check-in a partir das ${G.checkin}, check-out até as ${G.checkout}.`,h:'#horarios',k:'horario hora entrada saida checkin checkout'},
+  {t:'Check-in antecipado e late check-out',d:G.flexivel,h:'#horarios',k:'early late antecipado tarde cedo checkin checkout'},
+  {t:'Chegada',d:'Cadastro na portaria, biometria facial e self check-in.',h:'#chegada',k:'chegar portaria cadastro biometria fechadura senha porta acesso self check-in documento cpf'},
+  {t:'Endereço e localização',d:`${G.endereco.linhas}, ${G.endereco.nota}.`,h:'#endereco',k:'endereco localizacao onde mapa como chegar rua qmsw'},
+  {t:'Wi-Fi',d:`Rede ${G.wifi.rede}. ${G.wifi.nota}`,h:'#wifi',k:'wifi wi-fi internet rede senha conexao'},
+  {t:'Garagem',d:G.garagem.nota,h:'#garagem',k:'garagem carro vaga estacionamento controle portao'},
+  {t:'Regras da casa',d:G.regras.join(' '),h:'#regras',k:'regras fumar cigarro silencio barulho festa visita visitas pet pets animal cachorro gato'},
+  {t:'Antes de sair',d:G.saida.join(' '),h:'#saida',k:'saida checkout check-out lixo luz ar-condicionado sair ir embora'},
+  {t:'Lixo',d:'Leve o lixo até a lixeira do corredor.',h:'#saida',k:'lixo lixeira'},
+  ...G.uso.map(g=>({t:g.titulo,d:g.itens.join(', '),h:'#comodidades',k:'comodidades itens equipamentos'})),
+  {t:'Cafeteira Nespresso',d:'Na bancada da cozinha, com cápsulas de cortesia.',h:'#ambiente-6',k:'cafe cafeteira nespresso capsula'},
+  {t:'Ar-condicionado',d:'O studio tem ar-condicionado. Desligue antes de sair.',h:'#comodidades',k:'ar ar-condicionado clima calor frio'},
+  {t:'TV, Netflix e YouTube',d:'Smart TV: entre com a sua própria conta.',h:'#ambiente-3',k:'tv televisao netflix youtube streaming'},
+  {t:'Toalhas e roupa de cama',d:'Toalhas e roupa de cama extras ficam no armário.',h:'#ambiente-9',k:'toalha toalhas lencol roupa de cama enxoval cobertor travesseiro'},
+  {t:'Lavar roupa',d:'Máquina lava e seca, na cozinha, e ferro de passar. O prédio não tem lavanderia.',h:'#comodidades',k:'lavar roupa lavanderia maquina lava seca ferro passar'},
+  {t:'Secador de cabelo',d:'No armário.',h:'#ambiente-9',k:'secador cabelo'},
+  {t:'Shampoo, sabonete e higiene',d:'Kit de higiene completo no banheiro.',h:'#ambiente-8',k:'shampoo condicionador sabonete papel higienico banheiro'},
+  ...G.studio.map((c,i)=>({t:c.nome,d:c.texto,h:'#ambiente-'+(i+1),k:'studio ambiente'})),
+  {t:'Condomínio',d:G.condominio.map(c=>c[0]).join(', ')+'. '+G.semLazer,h:'#condominio',k:'condominio predio portaria conveniencia academia piscina lazer'},
+  {t:'Portaria',d:`Funciona 24 horas. Telefone ${G.portaria.exibicao}.`,h:'#contato',k:'portaria porteiro recepcao telefone interfone'},
+  ...G.bairro.flatMap(c=>c.lugares.map(([n,e,d])=>({t:n,d:[e,d].filter(Boolean).join('. ').replace(/\.\./g,'.'),h:'#'+c.id,k:c.nome+' '+(palavras[c.id]||''),aba:daMesa.includes(c.id)?c.id:null}))),
+  ...G.passeios.map((p,i)=>({t:p.nome,d:p.texto,h:'#brasilia',k:'brasilia passeio turismo conhecer visitar ponto turistico'})),
+  ...G.maisPasseios.map(([n,d])=>({t:n,d:d,h:'#mais-passeios',k:'brasilia passeio parque'})),
+  {t:'Pôr do sol',d:'O horário de hoje e onde ver.',h:'#poente',k:'por do sol entardecer sunset'},
+  {t:'Emergência',d:'SAMU 192, Bombeiros 193, Polícia 190.',h:'#emergencia',k:'emergencia samu bombeiro policia hospital urgencia socorro'},
+  {t:'Contato com a anfitriã',d:`Chat da plataforma. Urgências pelo WhatsApp ${G.whatsapp.exibicao}, ${G.atendimento}.`,h:'#contato',k:'contato whatsapp telefone ajuda falar lucy anfitria suporte problema'},
+  {t:'Guia em PDF',d:'Baixe o guia para consultar sem internet.',h:'#pdf',k:'pdf baixar download imprimir offline'}
+].map(x=>({...x,n:norm(x.t),dn:norm(x.d),all:norm(x.t+' '+x.d+' '+x.k)}));
+const sug=['Wi-Fi','Garagem','Check-out','Cafeteira','Regras','Restaurante','Farmácia','Supermercado','Localização','Contato'];
+$('#sugestoes').innerHTML=sug.map(s=>`<button type="button">${s}</button>`).join('');
+const q=$('#q'), res=$('#resultados');
+const buscar=()=>{
+  const v=norm(q.value).trim();
+  if(!v){res.innerHTML='';return}
+  const termos=v.split(/\s+/);
+  const r=ix.filter(x=>termos.every(t=>x.all.includes(t))).sort((a,b)=>(b.n.startsWith(v)-a.n.startsWith(v))||(b.n.includes(v)-a.n.includes(v))||(b.dn.includes(v)-a.dn.includes(v))).slice(0,14);
+  res.innerHTML=r.length?r.map(x=>`<li><a href="${x.h}" data-i="${ix.indexOf(x)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a></li>`).join(''):`<li class="vazio">Nada encontrado para “${esc(q.value)}”. Tente outra palavra, como Wi-Fi, garagem ou farmácia, ou fale com a anfitriã pelo chat.</li>`;
+};
+q.addEventListener('input',buscar);
+q.addEventListener('keydown',e=>{if(e.key=='Enter'){const a=res.querySelector('a');if(a){e.preventDefault();a.click()}}});
+$('#sugestoes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;q.value=b.textContent;buscar()});
+const dBusca=$('#busca'), dIndice=$('#indice');
+const abrir=d=>{d.showModal();if(d==dBusca){q.select();q.focus()}};
+$$('.abre-busca').forEach(b=>b.addEventListener('click',()=>abrir(dBusca)));
+$('#abre-indice').addEventListener('click',()=>abrir(dIndice));
+$$('[data-fecha]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+[dBusca,dIndice].forEach(d=>d.addEventListener('click',e=>{if(e.target==d)d.close()}));
+const irPara=(h,aba)=>{if(aba)abrirAba(aba);const el=document.querySelector(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));history.replaceState(null,'',h)};
+res.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();dBusca.close();const x=ix[+a.dataset.i];irPara(x.h,x.aba)});
+dIndice.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();dIndice.close();irPara(a.getAttribute('href'))});
+document.addEventListener('keydown',e=>{if((e.key=='/'||(e.key=='k'&&(e.metaKey||e.ctrlKey)))&&!dBusca.open&&document.activeElement.tagName!='INPUT'){e.preventDefault();abrir(dBusca)}});
 </script>
 </body>
 </html>

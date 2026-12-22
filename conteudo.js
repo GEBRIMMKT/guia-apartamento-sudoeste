@@ -63,23 +63,30 @@ const GUIA = {
     "Leve o lixo até a lixeira do corredor."
   ],
 
-  /* ---------- O Studio ---------- */
+  /* ---------- O Studio ----------
+     Cada ambiente: nome, foto, texto alternativo (para leitores de tela) e texto. */
   studio: [
-    { nome: "Quarto", foto: "cama.jpg", alt: "Cama de casal com roupa de cama branca, peseira e almofada cor de terracota, sob a cabeceira de madeira iluminada",
+    { nome: "Quarto", foto: "cama.jpg", w: 1500, h: 1000, alt: "Cama de casal com roupa de cama branca, peseira e almofada cor de terracota, sob a cabeceira de madeira com luz indireta e quadros de folhagens",
       texto: "Cama de casal com enxoval completo. A cabeceira de madeira tem luz indireta e arandelas dos dois lados." },
-    { nome: "Área da TV", foto: "tv.jpg", alt: "Smart TV presa a uma coluna, sobre o móvel branco, com o sofá escuro ao fundo",
+    { nome: "Espelho", foto: "espelho.jpg", w: 1500, h: 1000, alt: "Espelho de formas orgânicas refletindo a cama iluminada pelas arandelas",
+      texto: "Um espelho de corpo inteiro, de contorno orgânico, perto da cama." },
+    { nome: "Área da TV", foto: "tv.jpg", w: 1400, h: 934, alt: "Smart TV presa a uma coluna, sobre o móvel branco, com o sofá escuro ao fundo",
       texto: "A Smart TV fica entre a cama e o sofá, com Netflix e YouTube. Entre com a sua própria conta." },
-    { nome: "Sofá-cama", foto: "sofa-cama.jpg", alt: "Sofá aberto como cama, com lençóis brancos, toalhas dobradas e manta bege",
+    { nome: "Sofá-cama", foto: "sofa-cama.jpg", w: 1400, h: 934, alt: "Sofá aberto como cama, com lençóis brancos, toalhas dobradas e manta bege",
       texto: "Aberto, o sofá vira uma segunda cama. Roupa de cama e toalhas extras ficam no armário." },
-    { nome: "Cozinha e café", foto: "cozinha.jpg", alt: "Cozinha com armários de madeira, bancada clara, cooktop, máquina lava e seca e geladeira de inox",
-      foto2: "cafe.jpg", alt2: "Cafeteira Nespresso em bandeja de madeira, com cápsulas e sachês num pote de vidro",
-      texto: "Cozinha completa, com geladeira, micro-ondas, airfryer, sanduicheira, liquidificador, filtro de água e máquina lava e seca. Na bancada, a Nespresso com cápsulas de cortesia." },
-    { nome: "Mesa", foto: "mesa.jpg", alt: "Mesa de vidro posta para o café, com cadeiras claras, junto à parede de madeira",
+    { nome: "Cozinha", foto: "cozinha.jpg", w: 1500, h: 1000, alt: "Cozinha com armários de madeira, bancada clara, airfryer, filtro de água e geladeira de inox",
+      texto: "Cozinha completa, com geladeira, micro-ondas, airfryer, sanduicheira, liquidificador, filtro de água e máquina lava e seca." },
+    { nome: "Café", foto: "cafe.jpg", w: 1400, h: 934, alt: "Cafeteira Nespresso em bandeja de madeira, com cápsulas e sachês em potes de vidro e um vaso de planta",
+      texto: "Na bancada, a cafeteira Nespresso, com cápsulas de cortesia." },
+    { nome: "Mesa", foto: "mesa.jpg", w: 1500, h: 1000, alt: "Mesa de vidro posta para o café da manhã, com croissant, suco e taças, ao lado do sofá",
       texto: "Mesa de vidro junto à cozinha, para as refeições ou para trabalhar." },
-    { nome: "Banheiro", foto: "banheiro.jpg", alt: "Pia de mármore claro com saboneteira, toalhas brancas dobradas e papel higiênico na prateleira de baixo",
+    { nome: "Banheiro", foto: "banheiro.jpg", w: 1400, h: 934, alt: "Pia de mármore claro com saboneteira, toalhas brancas dobradas e papel higiênico na prateleira de baixo",
+      foto2: "amenidades.jpg", alt2: "Dois frascos âmbar de shampoo e condicionador num nicho do banheiro",
       texto: "Toalhas de banho e kit de higiene completo: sabonete, papel higiênico, shampoo e condicionador." },
-    { nome: "Armários", foto: "armario.jpg", alt: "Interior do armário com secador de cabelo pendurado e cabides pretos no varão",
-      texto: "Cabides e secador de cabelo. As toalhas e a roupa de cama extras também ficam aqui." }
+    { nome: "Armários", foto: "armario.jpg", w: 1100, h: 734, alt: "Interior do armário com secador de cabelo pendurado e cabides pretos no varão",
+      texto: "Cabides e secador de cabelo. As toalhas e a roupa de cama extras também ficam aqui." },
+    { nome: "Entrada", foto: "entrada.jpg", w: 1100, h: 1650, alt: "Porta de madeira entreaberta, com fechadura eletrônica, mostrando o studio por dentro",
+      texto: "A porta tem fechadura eletrônica. A senha de acesso chega no dia da hospedagem, perto das 15h, por mensagem." }
   ],
 
   /* ---------- Como usar ---------- */
@@ -95,7 +102,7 @@ const GUIA = {
   condominio: [
     ["Portaria 24 horas", "É ali que você faz o cadastro de acesso e a biometria facial."],
     ["Loja de conveniência", "Um mercadinho 24 horas dentro do condomínio."],
-    ["Garagem", "Vaga coberta, com o controle do portão guardado no studio."]
+    ["Garagem", "Vaga coberta. O controle do portão fica guardado no studio."]
   ],
   semLazer: "O condomínio não tem academia, piscina ou área de lazer.",
 
@@ -135,14 +142,27 @@ const GUIA = {
 
   /* ---------- Descubra Brasília ---------- */
   passeios: [
-    { nome: "Esplanada dos Ministérios", foto: "congresso.jpg", l: 1.3, texto: "O gramado entre os ministérios termina no Congresso Nacional, com as duas torres e as duas cúpulas.", mapa: "Esplanada dos Ministérios, Brasília" },
-    { nome: "Catedral Metropolitana", foto: "catedral.jpg", l: 1.2, texto: "Dezesseis colunas curvas de Oscar Niemeyer e, por dentro, os vitrais de Marianne Peretti.", mapa: "Catedral Metropolitana de Brasília" },
-    { nome: "Museu Nacional", foto: "museu.jpg", l: 1.6, texto: "A cúpula branca de Niemeyer no Setor Cultural Sul, ao lado da Catedral.", mapa: "Museu Nacional da República, Brasília" },
-    { nome: "Torre de TV", foto: "torre.jpg", l: .75, texto: "Projeto de Lucio Costa, com mirante para o Eixo Monumental e feira de artesanato ao lado.", mapa: "Torre de TV de Brasília" },
-    { nome: "Estádio Mané Garrincha", foto: "estadio.jpg", l: 1.45, texto: "A arena do Eixo Monumental, que recebe jogos e grandes shows.", mapa: "Estádio Nacional Mané Garrincha, Brasília" },
-    { nome: "Parque da Cidade", foto: "parque.jpg", l: 1.5, texto: "Vizinho do Sudoeste. Pistas para caminhar, correr e pedalar entre os jardins.", mapa: "Parque da Cidade Sarah Kubitschek, Brasília" },
-    { nome: "Ponte JK", foto: "ponte.jpg", l: 1.4, texto: "Três arcos sobre o Lago Paranoá. Bonita de atravessar, melhor ainda vista da margem.", mapa: "Ponte JK, Brasília" },
-    { nome: "Ermida Dom Bosco", foto: "ermida.jpg", l: .75, texto: "Uma capela pequena à beira do lago, com a cidade inteira do outro lado.", mapa: "Ermida Dom Bosco, Brasília" }
+    { nome: "Congresso Nacional", foto: "bsb-congresso.jpg", w: 1800, h: 1098, alt: "As duas torres e as cúpulas do Congresso Nacional sob o céu azul",
+      texto: "No fim da Esplanada dos Ministérios, as duas torres e as duas cúpulas de Oscar Niemeyer.", mapa: "Congresso Nacional, Brasília" },
+    { nome: "Catedral Metropolitana", foto: "bsb-catedral.jpg", w: 1400, h: 933, alt: "As colunas curvas e brancas da Catedral de Brasília contra o céu",
+      foto2: "bsb-vitrais.jpg", alt2: "Vitrais azuis, verdes e brancos vistos de dentro da Catedral",
+      texto: "Dezesseis colunas curvas de Niemeyer e, por dentro, os vitrais de Marianne Peretti.", mapa: "Catedral Metropolitana de Brasília" },
+    { nome: "Museu Nacional", foto: "bsb-museu.jpg", w: 1100, h: 1650, alt: "A rampa branca do Museu Nacional, com a Catedral ao fundo",
+      texto: "A cúpula branca do Setor Cultural Sul, ao lado da Catedral, com a rampa que contorna o prédio.", mapa: "Museu Nacional da República, Brasília" },
+    { nome: "Palácio Itamaraty", foto: "bsb-itamaraty.jpg", w: 1500, h: 1000, alt: "Os arcos do Palácio Itamaraty refletidos no espelho d'água",
+      texto: "O palácio dos arcos sobre o espelho d'água, sede do Ministério das Relações Exteriores.", mapa: "Palácio Itamaraty, Brasília" },
+    { nome: "Torre de TV", foto: "bsb-eixo.jpg", w: 1500, h: 1124, alt: "Vista do alto do Eixo Monumental, com a Esplanada e o Congresso ao fundo",
+      texto: "Do mirante, o Eixo Monumental inteiro até o Congresso. Ao lado, a feira de artesanato.", mapa: "Torre de TV de Brasília" },
+    { nome: "Estádio Mané Garrincha", foto: "bsb-estadio.jpg", w: 1500, h: 994, alt: "O Estádio Nacional Mané Garrincha visto de longe, com sua cobertura circular",
+      texto: "A arena do Eixo Monumental, que recebe jogos e grandes shows.", mapa: "Estádio Nacional Mané Garrincha, Brasília" },
+    { nome: "Ponte JK", foto: "bsb-ponte.jpg", w: 1600, h: 567, alt: "Os três arcos da Ponte JK sobre o Lago Paranoá",
+      texto: "Três arcos sobre o Lago Paranoá. Bonita de atravessar, melhor ainda vista da margem.", mapa: "Ponte JK, Brasília" },
+    { nome: "Lago Paranoá", foto: "bsb-lago.jpg", w: 1600, h: 1067, alt: "Pessoa numa espreguiçadeira à beira do Lago Paranoá, com a Ponte JK ao fundo",
+      texto: "A orla tem bares, restaurantes e o Pontão do Lago Sul, para ver o dia acabar perto da água.", mapa: "Pontão do Lago Sul, Brasília" }
+  ],
+  maisPasseios: [
+    ["Parque da Cidade", "Vizinho do Sudoeste, com pistas para caminhar, correr e pedalar.", "Parque da Cidade Sarah Kubitschek, Brasília"],
+    ["Ermida Dom Bosco", "Uma capela pequena à beira do lago, com a cidade do outro lado.", "Ermida Dom Bosco, Brasília"]
   ],
   poente: [
     ["Pontão do Lago Sul", "Pontão do Lago Sul, Brasília"],
@@ -153,15 +173,15 @@ const GUIA = {
   /* ---------- Créditos das fotografias ---------- */
   creditos: [
     ["Studio e condomínio", "acervo do Studio Villa Verde."],
-    ["Catedral Metropolitana", "enioprado, CC BY-SA 3.0, via Wikimedia Commons."],
-    ["Museu Nacional", "Mariordo (Mario Roberto Durán Ortiz), CC BY-SA 4.0, via Wikimedia Commons."],
-    ["Estádio Mané Garrincha", "Adriel Marcos, CC BY-SA 4.0, via Wikimedia Commons."],
-    ["Ponte JK", "Agência Brasília, CC BY 2.0, via Wikimedia Commons."],
-    ["Ermida Dom Bosco", "May F., CC BY 2.0, via Wikimedia Commons."],
-    ["Pôr do sol na Ermida", "Marcela Guimarães Landim, CC BY-SA 4.0, via Wikimedia Commons."],
-    ["Palácio Itamaraty", "Fwsbsb, CC BY-SA 4.0, via Wikimedia Commons."],
-    ["Congresso Nacional", "Senado Federal, CC BY 2.0, via Wikimedia Commons."],
-    ["Parque da Cidade", "Túllio F, CC BY-SA 4.0, via Wikimedia Commons."],
-    ["Torre de TV", "Daderot, domínio público (CC0), via Wikimedia Commons."]
+    ["Congresso Nacional", "@anitamonteiro, via Unsplash."],
+    ["Congresso ao pôr do sol", "@telmofilho, via Unsplash."],
+    ["Catedral Metropolitana", "@aanapaes, via Unsplash."],
+    ["Vitrais da Catedral", "@danielpcosta, via Unsplash."],
+    ["Museu Nacional", "@jballa, via Unsplash."],
+    ["Palácio Itamaraty", "@gfrshoots, via Unsplash."],
+    ["Eixo Monumental", "@danielpcosta, via Unsplash."],
+    ["Estádio Mané Garrincha", "@weigler, via Unsplash."],
+    ["Ponte JK", "@roinuj16, via Unsplash."],
+    ["Lago Paranoá", "@slumki, via Unsplash."]
   ]
 };

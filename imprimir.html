@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia do Studio Villa Verde</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--papel:#f6f2ea;--marfim:#efe9de;--verde:#1f2b25;--texto:#2b2a25;--suave:#6a655a;--oliva:#6c705a;--linha:rgba(34,33,29,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:300 10.5pt/1.55 "Jost",sans-serif;color:var(--texto);background:var(--papel);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:300;line-height:1.02}
+.folha{width:210mm;height:297mm;padding:20mm 18mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--papel)}
+.folha:last-child{page-break-after:auto}
+.capa{padding:0;color:var(--papel);background:var(--verde)}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.capa::after{content:"";position:absolute;inset:0;background:rgba(18,26,22,.45)}
+.capa .t{position:absolute;left:18mm;right:18mm;bottom:22mm;z-index:1}
+.capa h1{font-size:64pt;line-height:.88}
+.capa h1 i{font-style:italic}
+.capa p{margin-top:8mm;font-size:12pt;max-width:120mm}
+.capa .r{font-size:9pt;letter-spacing:.06em;opacity:.85;margin-bottom:6mm}
+h2{font-size:34pt;margin-bottom:8mm}
+h3{font-size:17pt;font-weight:400;margin:7mm 0 2.5mm}
+.rot{font-size:8.5pt;letter-spacing:.06em;color:var(--suave)}
+.quote{font:italic 300 17pt/1.35 "Cormorant Garamond",serif;margin-bottom:6mm}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm}
+ol,ul{list-style:none}
+li{padding:2.2mm 0;border-bottom:.3mm solid var(--linha);display:grid;grid-template-columns:6mm 1fr}
+li:last-child{border-bottom:0}
+ol{counter-reset:p}
+ol li::before{counter-increment:p;content:counter(p);font:400 12pt/1.2 "Cormorant Garamond",serif;color:var(--oliva)}
+ul li::before{content:"–";color:var(--oliva)}
+.horas{display:grid;grid-template-columns:1fr 1fr;border-top:.3mm solid var(--linha);border-bottom:.3mm solid var(--linha);margin:6mm 0}
+.horas div{padding:4mm 0}.horas div+div{border-left:.3mm solid var(--linha);padding-left:5mm}
+.horas b{display:block;font:300 30pt/1 "Cormorant Garamond",serif;margin-top:2mm}
+.dado{font:300 18pt/1.15 "Cormorant Garamond",serif}
+.nota{font-size:9.5pt;color:var(--suave);margin-top:1.5mm}
+.aviso{margin-top:4mm;padding:3mm 4mm;border-left:.6mm solid var(--oliva);background:var(--marfim);font-size:9.5pt}
+.foto{width:100%;object-fit:cover;display:block}
+.amb{display:grid;grid-template-columns:1fr 1fr;gap:6mm 7mm}
+.amb figure img{width:100%;height:42mm;object-fit:cover;display:block}
+.amb b{display:block;font:400 13pt/1.2 "Cormorant Garamond",serif;margin-top:2mm}
+.amb span{font-size:9pt;color:var(--suave);display:block;line-height:1.45}
+.lugar{display:grid;grid-template-columns:1fr auto;padding:2mm 0;border-bottom:.3mm solid var(--linha);gap:0 4mm}
+.lugar b{font:400 12.5pt/1.2 "Cormorant Garamond",serif}
+.lugar span{grid-column:1;font-size:8.8pt;color:var(--suave)}
+.escura{background:var(--verde);color:var(--papel)}
+.escura .rot,.escura .nota,.escura .lugar span{color:rgba(246,242,234,.7)}
+.escura .lugar,.escura li{border-color:rgba(246,242,234,.2)}
+.grupos{display:grid;grid-template-columns:1fr 1fr;gap:2mm 10mm}
+.pas{display:grid;grid-template-columns:1fr 1fr;gap:5mm 7mm}
+.pas img{width:100%;height:38mm;object-fit:cover;display:block}
+.pas b{display:block;font:400 13pt/1.2 "Cormorant Garamond",serif;margin-top:2mm}
+.pas span{font-size:8.8pt;color:var(--suave);display:block;line-height:1.45}
+.rodape{position:absolute;left:18mm;right:18mm;bottom:10mm;font-size:7.5pt;color:var(--suave);display:flex;justify-content:space-between}
+.escura .rodape{color:rgba(246,242,234,.55)}
+.contato a{font:300 22pt/1.2 "Cormorant Garamond",serif;color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<script src="conteudo.js"></script>
+<script>
+const G=GUIA,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const li=a=>a.map(x=>`<li><span>${esc(x)}</span></li>`).join('');
+let n=0;const rod=()=>`<div class="rodape"><span>Guia do Studio Villa Verde</span><span>${++n}</span></div>`;
+const lugar=([nm,e,d])=>`<div class="lugar"><b>${esc(nm)}</b><span>${esc([e,d].filter(Boolean).join('. ').replace(/\.\./g,'.'))}</span></div>`;
+const cat=id=>G.bairro.find(c=>c.id==id);
+const bloco=id=>`<h3>${esc(cat(id).nome)}</h3>${cat(id).lugares.map(lugar).join('')}`;
+const amb=(a,b)=>G.studio.slice(a,b).map(c=>`<figure><img src="fotos/${c.foto}" alt=""><b>${esc(c.nome)}</b><span>${esc(c.texto)}</span></figure>`).join('');
+document.getElementById('doc').innerHTML=`
+<section class="folha capa"><img src="fotos/capa-m.jpg" alt=""><div class="t"><p class="r">Sudoeste, Brasília</p><h1>Studio<br><i>Villa Verde</i></h1><p>Guia do hóspede: o studio, a chegada, o bairro e a cidade.</p></div></section>
+
+<section class="folha"><h2>Boas-vindas</h2><p class="quote">${esc(G.boasVindas)}</p><p class="rot">Lucy Magalhães, anfitriã</p>
+<div class="horas"><div><span class="rot">Check-in a partir das</span><b>${G.checkin}</b></div><div><span class="rot">Check-out até as</span><b>${G.checkout}</b></div></div>
+<p class="nota">${esc(G.flexivel)}</p>
+<h3>Chegada</h3><ol>${li(G.chegada)}</ol>
+<p class="aviso">Por segurança, senhas e códigos nunca aparecem neste guia. Eles são enviados por mensagem.</p>
+<div class="duas" style="margin-top:4mm"><div><h3>Endereço</h3><p class="dado">${esc(G.endereco.linhas)}</p><p class="nota">${esc(G.endereco.nota)}</p></div>
+<div><h3>Wi-Fi</h3><p class="dado">${esc(G.wifi.rede)}</p><p class="nota">${esc(G.wifi.nota)}</p></div></div>${rod()}</section>
+
+<section class="folha"><h2>Na prática</h2>
+<h3 style="margin-top:0">Garagem</h3><p class="dado">${esc(G.garagem.vaga)}</p><p class="nota">${esc(G.garagem.nota)}</p>
+<div class="duas"><div><h3>Regras da casa</h3><ul>${li(G.regras)}</ul></div><div><h3>Antes de sair</h3><ul>${li(G.saida)}</ul></div></div>
+<h3>Comodidades</h3><div class="grupos">${G.uso.map(g=>`<div><p class="rot" style="margin-top:2mm">${esc(g.titulo)}</p><ul>${li(g.itens)}</ul></div>`).join('')}</div>
+<p class="nota" style="margin-top:3mm">${esc(G.bomSaber)}</p>
+${rod()}</section>
+
+<section class="folha"><h2>O Studio</h2><div class="amb">${amb(0,6)}</div>${rod()}</section>
+<section class="folha"><div class="amb">${amb(6,10)}</div><h3 style="margin-top:10mm">O condomínio</h3>${G.condominio.map(([t,d])=>lugar([t,'',d])).join('')}<p class="nota">${esc(G.semLazer)}</p>${rod()}</section>
+
+<section class="folha"><h2>Locais indicados</h2><div class="duas"><div>${bloco('mercados')}${bloco('cafes')}</div><div>${bloco('restaurantes')}${bloco('pizzarias')}</div></div>${rod()}</section>
+<section class="folha"><div class="duas"><div>${bloco('hamburguerias')}${bloco('bares')}</div><div><h3>Emergência</h3>${lugar(['SAMU','192',''])}${lugar(['Bombeiros','193',''])}${lugar(['Polícia','190',''])}</div></div>${rod()}</section>
+
+<section class="folha"><h2>Descubra Brasília</h2><div class="pas">${G.passeios.map(p=>`<figure><img src="fotos/${p.foto}" alt=""><b>${esc(p.nome)}</b><span>${esc(p.texto)}</span></figure>`).join('')}</div>${rod()}</section>
+
+<section class="folha escura"><h2>Pôr do sol</h2><p class="nota" style="margin-bottom:4mm">Lugares para ver o fim do dia:</p>${G.poente.map(([nm])=>lugar([nm,'',''])).join('')}
+${G.maisPasseios.length?`<h3>Mais para conhecer</h3>${G.maisPasseios.map(([nm,d])=>lugar([nm,'',d])).join('')}`:''}
+<h2 style="margin-top:16mm">Contato</h2><div class="contato">
+<p class="rot">Atendimento pelo chat da plataforma. Urgências pelo WhatsApp, ${esc(G.atendimento)}:</p><a href="https://wa.me/${G.whatsapp.numero}">${esc(G.whatsapp.exibicao)}</a>
+<p class="rot" style="margin-top:5mm">Portaria do condomínio, 24 horas</p><a href="tel:${G.portaria.numero}">${esc(G.portaria.exibicao)}</a>
+<p class="rot" style="margin-top:5mm">Versão on-line deste guia</p><a href="https://gebrimmkt.github.io/guia-apartamento-sudoeste/" style="font-size:13pt">gebrimmkt.github.io/guia-apartamento-sudoeste</a></div>
+<p class="nota" style="margin-top:10mm;font-size:7.5pt">Fotos: ${G.creditos.map(([a,b])=>esc(a)+', '+esc(b)).join(' ')}</p>${rod()}</section>`;
+</script>
+</body>
+</html>
