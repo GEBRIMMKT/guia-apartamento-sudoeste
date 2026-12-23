@@ -25,9 +25,9 @@
   --mg:clamp(20px,5vw,72px); --max:1280px; --barra:64px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+html{font-size:112.5%;scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{background:var(--papel);color:var(--texto);font:300 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
+body{background:var(--papel);color:var(--texto);font:400 19px/1.7 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 @media (min-width:1000px){body{padding-bottom:0}.capa{height:100svh!important}}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit}
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:-.01em}
 h2{font-size:clamp(2.6rem,7vw,5.4rem)}
 h3{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:400}
-.rotulo{font:400 .82rem/1.3 var(--sans);letter-spacing:.06em;color:var(--suave)}
+.rotulo{font:400 .9rem/1.35 var(--sans);letter-spacing:.06em;color:var(--suave)}
 .lede{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.4;font-weight:400;max-width:30em}
 .link{display:inline-flex;align-items:center;gap:.5em;font:400 .92rem/1 var(--sans);letter-spacing:.02em;text-decoration:none;border-bottom:1px solid currentColor;padding:12px 0 5px;min-height:44px}
 .link:hover{color:var(--oliva)}
@@ -56,15 +56,15 @@ section{position:relative}
 /* ---------- topo ---------- */
 .topo{position:fixed;inset:0 0 auto;z-index:20;color:var(--papel);transition:background .35s,color .35s,box-shadow .35s}
 .topo .pag{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none}
-.marca{font:400 1.45rem/1 var(--serif);text-decoration:none;letter-spacing:.01em}
+.marca{font:400 1.45rem/1 var(--serif);text-decoration:none;letter-spacing:.01em;white-space:nowrap}
 .topo nav{display:none}
 .topo.claro{background:rgba(246,242,234,.96);color:var(--texto);box-shadow:0 1px 0 var(--linha);backdrop-filter:blur(8px)}
 .topo .acoes{display:flex;align-items:center;gap:6px}
 .topo .acoes button,.topo .acoes a{font:400 .88rem/1 var(--sans);letter-spacing:.03em;padding:12px 10px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
 .topo .pdf-topo{display:none!important}
 @media (min-width:1000px){
-  .topo nav{display:flex;gap:26px}
-  .topo nav a{font:400 .88rem/1 var(--sans);letter-spacing:.03em;text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
+  .topo nav{display:flex;gap:clamp(14px,1.6vw,26px)}
+  .topo nav a{white-space:nowrap;font:400 clamp(.78rem,1.05vw,.88rem)/1 var(--sans);letter-spacing:.03em;text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
   .topo nav a:hover,.topo nav a[aria-current]{border-bottom-color:currentColor}
   .topo .pdf-topo{display:inline-flex!important}
 }
@@ -92,7 +92,7 @@ section{position:relative}
 .capa .lateral{display:none}
 @media (min-width:1000px){
   .capa .pag{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:60px}
-  .capa .lateral{display:block;text-align:right;padding-bottom:12px;font:300 .95rem/1.7 var(--sans);color:rgba(246,242,234,.85)}
+  .capa .lateral{display:block;text-align:right;padding-bottom:12px;font:400 .95rem/1.7 var(--sans);color:rgba(246,242,234,.85)}
 }
 .capa .lateral b{display:block;font:300 2.6rem/1 var(--serif);color:var(--papel);margin-bottom:12px}
 
@@ -125,7 +125,7 @@ section{position:relative}
 .comodo{display:grid;gap:22px;margin-bottom:clamp(64px,9vw,140px);scroll-margin-top:90px}
 .comodo:last-child{margin-bottom:0}
 .comodo>figure{overflow:hidden;aspect-ratio:3/2;background:var(--areia)}
-.comodo .num{font:300 .85rem/1 var(--sans);letter-spacing:.08em;color:var(--suave)}
+.comodo .num{font:400 .85rem/1 var(--sans);letter-spacing:.08em;color:var(--suave)}
 .comodo h3{margin:10px 0 14px;font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:300}
 .comodo p{max-width:30em}
 .comodo .detalhe{margin-top:26px;aspect-ratio:2/3;max-width:200px;overflow:hidden}
@@ -162,6 +162,13 @@ section{position:relative}
 .nota{margin-top:14px;font-size:.95rem;color:var(--suave);max-width:36em}
 .nota.seguranca{padding:14px 18px;border-left:2px solid var(--oliva);background:var(--marfim);color:var(--texto)}
 
+.foto-info{margin-top:26px}
+.foto-info img{aspect-ratio:3/2;height:auto}
+.foto-info figcaption,.conv figcaption{margin-top:10px;font-size:.95rem;color:var(--suave)}
+.conv{margin-top:30px}
+.conv img{aspect-ratio:16/9;height:auto}
+.conv figcaption{color:rgba(246,242,234,.75)}
+
 /* ---------- comodidades ---------- */
 .comodidades{background:var(--verde);color:var(--papel)}
 .comodidades .lede{color:rgba(246,242,234,.9)}
@@ -175,7 +182,7 @@ section{position:relative}
 .grupo li{list-style:none;padding:7px 0;font-size:.98rem;color:rgba(246,242,234,.88)}
 .bom-saber{margin-top:28px;color:rgba(246,242,234,.75);font-size:.98rem}
 .condo{margin-top:clamp(70px,9vw,130px);display:grid;gap:30px;scroll-margin-top:84px}
-@media (min-width:900px){.condo{grid-template-columns:7fr 5fr;column-gap:56px;align-items:center}}
+@media (min-width:900px){.condo{grid-template-columns:7fr 5fr;column-gap:56px;align-items:start}}
 .condo figure{aspect-ratio:16/10;overflow:hidden}
 .condo h3{margin-bottom:22px;font-size:clamp(2rem,3.6vw,2.8rem);font-weight:300}
 .condo dl{display:grid;border-top:1px solid var(--linha-c)}
@@ -361,8 +368,8 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
 <main>
 <section class="capa" id="inicio">
   <picture>
-    <source media="(max-width: 700px)" srcset="fotos/capa-m.jpg" width="1100" height="1650">
-    <img src="fotos/capa.jpg" alt="Cama de casal com enxoval branco e almofada terracota, sob quadros de folhagens e a luz quente das arandelas" width="2000" height="1334" fetchpriority="high">
+    <source media="(max-width: 700px)" srcset="fotos/capa-m-m.jpg 800w, fotos/capa-m.jpg 1600w" sizes="100vw" width="1600" height="2400">
+    <img src="fotos/capa.jpg" srcset="fotos/capa-m.jpg 1200w, fotos/capa.jpg 2400w" sizes="100vw" alt="Cama de casal com enxoval branco e almofada terracota, sob quadros de folhagens e a luz quente das arandelas" width="2400" height="1600" fetchpriority="high">
   </picture>
   <div class="pag">
     <div class="texto">
@@ -408,7 +415,7 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
       <h2 id="t-studio">Conheça<br>o Studio</h2>
       <p class="lede">Um studio compacto e completo: cama de casal, sofá-cama, cozinha equipada e banheiro, com madeira, luz quente e enxoval branco.</p>
     </div>
-    <figure class="panorama"><img src="fotos/visao.jpg" alt="Vista geral do studio: cozinha à esquerda, cama ao fundo, TV na coluna, sofá e mesa posta" loading="lazy" width="1800" height="1012"></figure>
+    <figure class="panorama"><img src="fotos/visao.jpg" srcset="fotos/visao-m.jpg 1200w, fotos/visao.jpg 2400w" sizes="(min-width:1280px) 1136px, 100vw" alt="Vista geral do studio: cozinha à esquerda, cama ao fundo, TV na coluna, sofá e mesa posta" loading="lazy" width="2400" height="1348"></figure>
     <nav class="comodos-nav" id="comodos-nav" aria-label="Ambientes do studio"></nav>
     <div id="comodos"></div>
     <div class="galeria-cab" id="galeria-studio"><h3>Em detalhes</h3><p class="rotulo">Toque numa foto para ver maior.</p></div>
@@ -426,7 +433,8 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
       <div class="bloco" id="chegada">
         <div><h3>Chegada</h3><p class="rotulo">Passo a passo</p></div>
         <div><ol id="lista-chegada"></ol>
-          <p class="nota seguranca">Por segurança, senhas e códigos nunca aparecem neste guia. Eles são enviados por mensagem.</p></div>
+          <p class="nota seguranca">Por segurança, senhas e códigos nunca aparecem neste guia. Eles são enviados por mensagem.</p>
+          <figure class="foto-info"><img src="fotos/portaria.jpg" srcset="fotos/portaria-m.jpg 1200w, fotos/portaria.jpg 2400w" sizes="(min-width:900px) 58vw, 100vw" alt="Entrada do condomínio Villa Verde: portas de vidro entre palmeiras, com calçada até a recepção" loading="lazy" width="2400" height="1350"><figcaption>A entrada do condomínio, onde fica a recepção.</figcaption></figure></div>
       </div>
       <div class="bloco" id="horarios">
         <div><h3>Horários</h3></div>
@@ -434,7 +442,8 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
       </div>
       <div class="bloco" id="endereco">
         <div><h3>Endereço</h3></div>
-        <div><p class="dado" data-t-end="linhas"></p><p class="nota" data-t-end="nota"></p><a class="link" id="mapa-end" target="_blank" rel="noopener">Abrir no mapa</a></div>
+        <div><p class="dado" data-t-end="linhas"></p><p class="nota" data-t-end="nota"></p><a class="link" id="mapa-end" target="_blank" rel="noopener">Abrir no mapa</a>
+          <figure class="foto-info"><img src="fotos/quadra.jpg" srcset="fotos/quadra-m.jpg 1200w, fotos/quadra.jpg 2400w" sizes="(min-width:900px) 58vw, 100vw" alt="Placa azul da Quadra Mista 6, no Sudoeste" loading="lazy" width="2400" height="1350"><figcaption>A placa da Quadra Mista 6, no Sudoeste.</figcaption></figure></div>
       </div>
       <div class="bloco" id="wifi">
         <div><h3>Wi-Fi</h3><p class="rotulo">Nome da rede</p></div>
@@ -442,7 +451,8 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
       </div>
       <div class="bloco" id="garagem">
         <div><h3>Garagem</h3></div>
-        <div><p class="dado" id="garagem-vaga"></p><p class="nota" id="garagem-nota"></p></div>
+        <div><p class="dado" id="garagem-vaga"></p><p class="nota" id="garagem-nota"></p>
+          <figure class="foto-info"><img src="fotos/garagem.jpg" srcset="fotos/garagem-m.jpg 1200w, fotos/garagem.jpg 2400w" sizes="(min-width:900px) 58vw, 100vw" alt="Garagem coberta do condomínio, com pilares brancos e faixas amarelas" loading="lazy" width="2400" height="1600"><figcaption>A garagem coberta do condomínio.</figcaption></figure></div>
       </div>
       <div class="bloco" id="regras">
         <div><h3>Regras da casa</h3></div>
@@ -465,11 +475,12 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
     <div class="grupos" id="grupos"></div>
     <p class="bom-saber" data-t="bomSaber"></p>
     <div class="condo" id="condominio">
-      <figure><img src="fotos/villa-verde.jpg" alt="Fachada do condomínio Villa Verde, no Sudoeste" loading="lazy" width="1500" height="844"></figure>
+      <figure><img src="fotos/villa-verde.jpg" srcset="fotos/villa-verde-m.jpg 1200w, fotos/villa-verde.jpg 2400w" sizes="(min-width:900px) 58vw, 100vw" alt="Fachada do condomínio Villa Verde, no Sudoeste, com palmeiras e gramado" loading="lazy" width="2400" height="1350"></figure>
       <div>
         <h3>O condomínio</h3>
         <dl id="condo"></dl>
         <p class="nota" data-t="semLazer"></p>
+        <figure class="conv"><img src="fotos/conveniencia.jpg" srcset="fotos/conveniencia-m.jpg 1200w, fotos/conveniencia.jpg 2400w" sizes="(min-width:900px) 40vw, 100vw" alt="Loja de conveniência do condomínio, com geladeiras de bebidas e prateleiras" loading="lazy" width="2400" height="1350"><figcaption>A loja de conveniência do condomínio.</figcaption></figure>
       </div>
     </div>
   </div>
@@ -500,7 +511,7 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
         <h2 id="t-rest">Restaurantes<br>e bares</h2>
         <p class="lede">Indicações de quem conhece o bairro, para jantar sem pressa, pedir uma pizza ou terminar o dia num bom happy hour.</p>
       </div>
-      <figure><img src="fotos/mesa-detalhe.jpg" alt="" loading="lazy" width="1500" height="1000"></figure>
+      <figure><img src="fotos/mesa-detalhe.jpg" srcset="fotos/mesa-detalhe-m.jpg 1200w, fotos/mesa-detalhe.jpg 2400w" sizes="(min-width:900px) 50vw, 100vw" alt="" loading="lazy" width="2400" height="1600"></figure>
     </div>
     <div class="abas" role="tablist" aria-label="Categorias" id="abas"></div>
     <div id="paineis"></div>
@@ -645,12 +656,13 @@ $$('.hora-sol').forEach(e=>e.textContent=porDoSol(bsb.year,bsb.month,bsb.day));
 $('#poente-lista').innerHTML=G.poente.map(([n,q])=>`<li><a class="link" href="${mapa(q)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('');
 
 /* o studio */
+const mf=f=>'fotos/'+f.replace('.jpg','-m.jpg');
 $('#comodos-nav').innerHTML=G.studio.map((c,i)=>`<a href="#ambiente-${i+1}">${esc(c.nome)}</a>`).join('')+(G.galeria?'<a href="#galeria-studio">Em detalhes</a>':'');
 $('#comodos').innerHTML=G.studio.map((c,i)=>{
   const vert=c.h>c.w, estreito=!vert&&c.w<1200;
   return `<article class="comodo${vert?' vertical':''}${estreito?' estreito':''}" id="ambiente-${i+1}">
-  <figure><img src="fotos/${c.foto}" alt="${esc(c.alt)}" loading="lazy" width="${c.w}" height="${c.h}"></figure>
-  <div class="txt"><span class="num">${String(i+1).padStart(2,'0')} de ${String(G.studio.length).padStart(2,'0')}</span><h3>${esc(c.nome)}</h3><p>${esc(c.texto)}</p>${c.foto2?`<figure class="detalhe"><img src="fotos/${c.foto2}" alt="${esc(c.alt2)}" loading="lazy" width="900" height="1350"></figure>`:''}</div>
+  <figure><img src="fotos/${c.foto}" srcset="${mf(c.foto)} 1200w, fotos/${c.foto} 2400w" sizes="(min-width:900px) 66vw, 100vw" alt="${esc(c.alt)}" loading="lazy" width="${c.h>c.w?1600:2400}" height="${c.h>c.w?2400:1600}"></figure>
+  <div class="txt"><span class="num">${String(i+1).padStart(2,'0')} de ${String(G.studio.length).padStart(2,'0')}</span><h3>${esc(c.nome)}</h3><p>${esc(c.texto)}</p>${c.foto2?`<figure class="detalhe"><img src="${mf(c.foto2)}" alt="${esc(c.alt2)}" loading="lazy" width="900" height="1350"></figure>`:''}</div>
   </article>`}).join('');
 
 

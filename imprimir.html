@@ -9,7 +9,7 @@
 @page{size:A4;margin:0}
 :root{--papel:#f6f2ea;--marfim:#efe9de;--verde:#1f2b25;--texto:#2b2a25;--suave:#6a655a;--oliva:#6c705a;--linha:rgba(34,33,29,.18)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:300 10.5pt/1.55 "Jost",sans-serif;color:var(--texto);background:var(--papel);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 11.5pt/1.55 "Jost",sans-serif;color:var(--texto);background:var(--papel);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:300;line-height:1.02}
 .folha{width:210mm;height:297mm;padding:20mm 18mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--papel)}
 .folha:last-child{page-break-after:auto}
@@ -23,11 +23,11 @@ h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:300;line-height:1.02
 .capa .r{font-size:9pt;letter-spacing:.06em;opacity:.85;margin-bottom:6mm}
 h2{font-size:34pt;margin-bottom:8mm}
 h3{font-size:17pt;font-weight:400;margin:7mm 0 2.5mm}
-.rot{font-size:8.5pt;letter-spacing:.06em;color:var(--suave)}
+.rot{font-size:9.5pt;letter-spacing:.06em;color:var(--suave)}
 .quote{font:italic 300 17pt/1.35 "Cormorant Garamond",serif;margin-bottom:6mm}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm}
 ol,ul{list-style:none}
-li{padding:2.2mm 0;border-bottom:.3mm solid var(--linha);display:grid;grid-template-columns:6mm 1fr}
+li{padding:1.5mm 0;border-bottom:.3mm solid var(--linha);display:grid;grid-template-columns:6mm 1fr}
 li:last-child{border-bottom:0}
 ol{counter-reset:p}
 ol li::before{counter-increment:p;content:counter(p);font:400 12pt/1.2 "Cormorant Garamond",serif;color:var(--oliva)}
@@ -36,16 +36,16 @@ ul li::before{content:"–";color:var(--oliva)}
 .horas div{padding:4mm 0}.horas div+div{border-left:.3mm solid var(--linha);padding-left:5mm}
 .horas b{display:block;font:300 30pt/1 "Cormorant Garamond",serif;margin-top:2mm}
 .dado{font:300 18pt/1.15 "Cormorant Garamond",serif}
-.nota{font-size:9.5pt;color:var(--suave);margin-top:1.5mm}
+.nota{font-size:10.2pt;color:var(--suave);margin-top:1.5mm}
 .aviso{margin-top:4mm;padding:3mm 4mm;border-left:.6mm solid var(--oliva);background:var(--marfim);font-size:9.5pt}
 .foto{width:100%;object-fit:cover;display:block}
 .amb{display:grid;grid-template-columns:1fr 1fr;gap:6mm 7mm}
 .amb figure img{width:100%;height:42mm;object-fit:cover;display:block}
 .amb b{display:block;font:400 13pt/1.2 "Cormorant Garamond",serif;margin-top:2mm}
-.amb span{font-size:9pt;color:var(--suave);display:block;line-height:1.45}
+.amb span{font-size:10pt;color:var(--suave);display:block;line-height:1.45}
 .lugar{display:grid;grid-template-columns:1fr auto;padding:2mm 0;border-bottom:.3mm solid var(--linha);gap:0 4mm}
 .lugar b{font:400 12.5pt/1.2 "Cormorant Garamond",serif}
-.lugar span{grid-column:1;font-size:8.8pt;color:var(--suave)}
+.lugar span{grid-column:1;font-size:9.8pt;color:var(--suave)}
 .escura{background:var(--verde);color:var(--papel)}
 .escura .rot,.escura .nota,.escura .lugar span{color:rgba(246,242,234,.7)}
 .escura .lugar,.escura li{border-color:rgba(246,242,234,.2)}
@@ -53,7 +53,7 @@ ul li::before{content:"–";color:var(--oliva)}
 .pas{display:grid;grid-template-columns:1fr 1fr;gap:5mm 7mm}
 .pas img{width:100%;height:38mm;object-fit:cover;display:block}
 .pas b{display:block;font:400 13pt/1.2 "Cormorant Garamond",serif;margin-top:2mm}
-.pas span{font-size:8.8pt;color:var(--suave);display:block;line-height:1.45}
+.pas span{font-size:9.6pt;color:var(--suave);display:block;line-height:1.45}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.gal img{width:100%;height:56mm;object-fit:cover;display:block}
 .rodape{position:absolute;left:18mm;right:18mm;bottom:10mm;font-size:7.5pt;color:var(--suave);display:flex;justify-content:space-between}
 .escura .rodape{color:rgba(246,242,234,.55)}
@@ -70,7 +70,7 @@ let n=0;const rod=()=>`<div class="rodape"><span>Guia do Studio Villa Verde</spa
 const lugar=([nm,e,d])=>`<div class="lugar"><b>${esc(nm)}</b><span>${esc([e,d].filter(Boolean).join('. ').replace(/\.\./g,'.'))}</span></div>`;
 const cat=id=>G.bairro.find(c=>c.id==id);
 const bloco=id=>`<h3>${esc(cat(id).nome)}</h3>${cat(id).lugares.map(lugar).join('')}`;
-const amb=(a,b)=>G.studio.slice(a,b).map(c=>`<figure><img src="fotos/${c.foto}" alt=""><b>${esc(c.nome)}</b><span>${esc(c.texto)}</span></figure>`).join('');
+const amb=(a,b)=>G.studio.slice(a,b).map(c=>`<figure><img src="fotos/${c.foto.replace('.jpg','-m.jpg')}" alt=""><b>${esc(c.nome)}</b><span>${esc(c.texto)}</span></figure>`).join('');
 document.getElementById('doc').innerHTML=`
 <section class="folha capa"><img src="fotos/capa-m.jpg" alt=""><div class="t"><p class="r">Sudoeste, Brasília</p><h1>Studio<br><i>Villa Verde</i></h1><p>Guia do hóspede: o studio, a chegada, o bairro e a cidade.</p></div></section>
 
@@ -88,6 +88,8 @@ document.getElementById('doc').innerHTML=`
 <h3>Comodidades</h3><div class="grupos">${G.uso.map(g=>`<div><p class="rot" style="margin-top:2mm">${esc(g.titulo)}</p><ul>${li(g.itens)}</ul></div>`).join('')}</div>
 <p class="nota" style="margin-top:3mm">${esc(G.bomSaber)}</p>
 ${rod()}</section>
+
+<section class="folha"><h2>Chegando</h2><div class="amb">${[['portaria','A entrada do condomínio, onde fica a recepção.'],['quadra','A placa da Quadra Mista 6, no Sudoeste.'],['garagem','A garagem coberta do condomínio.'],['conveniencia','A loja de conveniência do condomínio.']].map(([f,t])=>`<figure><img src="fotos/${f}-m.jpg" alt="" style="height:58mm"><span>${t}</span></figure>`).join('')}</div>${rod()}</section>
 
 <section class="folha"><h2>O Studio</h2><div class="amb">${amb(0,6)}</div>${rod()}</section>
 <section class="folha"><div class="amb">${amb(6,10)}</div><h3 style="margin-top:10mm">O condomínio</h3>${G.condominio.map(([t,d])=>lugar([t,'',d])).join('')}<p class="nota">${esc(G.semLazer)}</p>${rod()}</section>
