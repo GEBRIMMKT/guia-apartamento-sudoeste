@@ -89,7 +89,9 @@ document.getElementById('doc').innerHTML=`
 <p class="nota" style="margin-top:3mm">${esc(G.bomSaber)}</p>
 ${rod()}</section>
 
-<section class="folha"><h2>Chegando</h2><div class="amb">${[['portaria','A entrada do condomínio, onde fica a recepção.'],['quadra','A placa da Quadra Mista 6, no Sudoeste.'],['garagem','A garagem coberta do condomínio.'],['conveniencia','A loja de conveniência do condomínio.']].map(([f,t])=>`<figure><img src="fotos/${f}-m.jpg" alt="" style="height:58mm"><span>${t}</span></figure>`).join('')}</div>${rod()}</section>
+<section class="folha"><h2>Chegando</h2><div class="amb">${[['portaria','A entrada do condomínio, onde fica a recepção.'],['quadra','A placa da Quadra Mista 6, no Sudoeste.']].map(([f,t])=>`<figure><img src="fotos/${f}-m.jpg" alt="" style="height:50mm"><span style="font-size:11.5pt;color:var(--texto)">${t}</span></figure>`).join('')}</div>
+<figure style="margin-top:6mm"><img src="fotos/garagem-m.jpg" alt="" style="width:100%;height:62mm;object-fit:cover"><span style="display:block;margin-top:2mm;font-size:11.5pt">A garagem coberta do condomínio.</span></figure>
+<div style="display:grid;grid-template-columns:7fr 5fr;gap:7mm;margin-top:8mm;align-items:start"><img src="fotos/conveniencia-m.jpg" alt="" style="width:100%;height:58mm;object-fit:cover"><div><p class="rot">Dentro do condomínio</p><h3 style="font-size:22pt;margin:1mm 0 3mm">Loja de conveniência</h3><p style="font:400 14pt/1.3 'Cormorant Garamond',serif">Um mercadinho aberto 24 horas, sem precisar sair do prédio.</p><p style="margin-top:2mm">Bebidas geladas, lanches e itens do dia a dia, a qualquer hora.</p></div></div>${rod()}</section>
 
 <section class="folha"><h2>O Studio</h2><div class="amb">${amb(0,6)}</div>${rod()}</section>
 <section class="folha"><div class="amb">${amb(6,10)}</div><h3 style="margin-top:10mm">O condomínio</h3>${G.condominio.map(([t,d])=>lugar([t,'',d])).join('')}<p class="nota">${esc(G.semLazer)}</p>${rod()}</section>
