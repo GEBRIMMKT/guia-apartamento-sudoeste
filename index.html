@@ -420,7 +420,8 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
   <div class="pag">
     <div class="cab">
       <h2 id="t-studio">Conheça<br>o Studio</h2>
-      <p class="lede">Um studio compacto e completo: cama de casal, sofá-cama, cozinha equipada e banheiro, com madeira, luz quente e enxoval branco.</p>
+      <p class="lede">Um espaço acolhedor, moderno e cuidadosamente preparado para proporcionar conforto e praticidade durante sua estadia.</p>
+      <p class="lede">O Studio conta com cama de casal, sofá-cama, cozinha equipada e banheiro, em um ambiente que combina tons aconchegantes, iluminação agradável e uma decoração contemporânea.</p>
     </div>
     <figure class="panorama"><img src="fotos/visao.jpg" srcset="fotos/visao-m.jpg 1200w, fotos/visao.jpg 2400w" sizes="(min-width:1280px) 1136px, 100vw" alt="Vista geral do studio: cozinha à esquerda, cama ao fundo, TV na coluna, sofá e mesa posta" loading="lazy" width="2400" height="1348"></figure>
     <nav class="comodos-nav" id="comodos-nav" aria-label="Ambientes do studio"></nav>
@@ -494,8 +495,8 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
       <div class="loja-txt">
         <p class="rotulo">Dentro do condomínio</p>
         <h3>Loja de conveniência</h3>
-        <p class="loja-lede">Um mercadinho aberto 24 horas, sem precisar sair do prédio.</p>
-        <p>Bebidas geladas, lanches e itens do dia a dia, a qualquer hora.</p>
+        <p class="loja-lede">Um mercadinho 24 horas dentro do condomínio.</p>
+        <p>O acesso é feito por biometria facial. O espaço funciona no sistema de autoatendimento: você escolhe os produtos e realiza o pagamento nas maquininhas disponíveis no local.</p>
         <figure class="loja-det"><img src="fotos/conveniencia-2.jpg" srcset="fotos/conveniencia-2-m.jpg 1200w, fotos/conveniencia-2.jpg 2400w" sizes="(min-width:900px) 34vw, 100vw" alt="Prateleiras da loja de conveniência com produtos de higiene, limpeza e lanches" loading="lazy" width="2400" height="1600"></figure>
       </div>
     </div>
@@ -506,7 +507,7 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
   <div class="pag">
     <div class="cab">
       <h2 id="t-bairro">Locais<br>indicados</h2>
-      <p class="lede">O Sudoeste se organiza em quadras comerciais, as CLSW, e residenciais, as SQSW. O SIG fica do outro lado do Parque da Cidade.</p>
+      <p class="lede">O Sudoeste se organiza em quadras comerciais, as CLSW, e residenciais, as SQSW.</p>
     </div>
     <div class="indicados" id="indicados"></div>
     <div class="sos" id="emergencia">
@@ -539,7 +540,7 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
   <div class="pag">
     <div class="cab">
       <h2 id="t-bsb">Descubra<br>Brasília</h2>
-      <p class="lede">A cidade de Lucio Costa e Oscar Niemeyer, a poucos minutos do Sudoeste. Uma seleção para conhecer com calma.</p>
+      <p class="lede">A cidade de Lúcio Costa e Oscar Niemeyer, a poucos minutos do Sudoeste. Uma seleção para conhecer com calma.</p>
     </div>
     <div class="mosaico" id="mosaico"></div>
     <div class="mais">
@@ -743,17 +744,17 @@ const ix=[
   {t:'Garagem',d:G.garagem.nota,h:'#garagem',k:'garagem carro vaga estacionamento controle portao'},
   {t:'Regras da casa',d:G.regras.join(' '),h:'#regras',k:'regras fumar cigarro silencio barulho festa visita visitas pet pets animal cachorro gato'},
   {t:'Antes de sair',d:G.saida.join(' '),h:'#saida',k:'saida checkout check-out lixo luz ar-condicionado sair ir embora'},
-  {t:'Lixo',d:'Leve o lixo até a lixeira do corredor.',h:'#saida',k:'lixo lixeira'},
+  {t:'Lixo',d:'Por gentileza, descarte o lixo na lixeira do corredor.',h:'#saida',k:'lixo lixeira'},
   ...G.uso.map(g=>({t:g.titulo,d:g.itens.join(', '),h:'#comodidades',k:'comodidades itens equipamentos'})),
   {t:'Cafeteira Nespresso',d:'Na bancada da cozinha, com cápsulas de cortesia.',h:'#ambiente-6',k:'cafe cafeteira nespresso capsula'},
   {t:'Ar-condicionado',d:'O studio tem ar-condicionado. Desligue antes de sair.',h:'#comodidades',k:'ar ar-condicionado clima calor frio'},
   {t:'TV, Netflix e YouTube',d:'Smart TV: entre com a sua própria conta.',h:'#ambiente-3',k:'tv televisao netflix youtube streaming'},
   {t:'Toalhas e roupa de cama',d:'Toalhas e roupa de cama extras ficam no armário.',h:'#ambiente-9',k:'toalha toalhas lencol roupa de cama enxoval cobertor travesseiro'},
-  {t:'Lavar roupa',d:'Máquina lava e seca, na cozinha, e ferro de passar. O prédio não tem lavanderia.',h:'#comodidades',k:'lavar roupa lavanderia maquina lava seca ferro passar'},
-  {t:'Secador de cabelo',d:'No armário.',h:'#ambiente-9',k:'secador cabelo'},
+  {t:'Lavar roupa',d:'Máquina lava e seca, tábua e ferro de passar.',h:'#comodidades',k:'lavar roupa maquina lava seca ferro tabua passar'},
+  {t:'Secador de cabelo',d:'Faz parte do enxoval e higiene.',h:'#comodidades',k:'secador cabelo'},
   {t:'Shampoo, sabonete e higiene',d:'Kit de higiene completo no banheiro.',h:'#ambiente-8',k:'shampoo condicionador sabonete papel higienico banheiro'},
   ...G.studio.map((c,i)=>({t:c.nome,d:c.texto,h:'#ambiente-'+(i+1),k:'studio ambiente'})),
-  {t:'Loja de conveniência',d:'Mercadinho aberto 24 horas dentro do condomínio.',h:'#conveniencia',k:'loja conveniencia mercadinho mercado bebida agua cerveja lanche 24 horas comprar'},
+  {t:'Loja de conveniência',d:'Mercadinho 24 horas dentro do condomínio, com autoatendimento.',h:'#conveniencia',k:'loja conveniencia mercadinho mercado bebida agua cerveja lanche 24 horas comprar'},
   {t:'Condomínio',d:G.condominio.map(c=>c[0]).join(', ')+'. '+G.semLazer,h:'#condominio',k:'condominio predio portaria conveniencia academia piscina lazer'},
   {t:'Portaria',d:`Funciona 24 horas. Telefone ${G.portaria.exibicao}.`,h:'#contato',k:'portaria porteiro recepcao telefone interfone'},
   ...G.bairro.flatMap(c=>c.lugares.map(([n,e,d])=>({t:n,d:[e,d].filter(Boolean).join('. ').replace(/\.\./g,'.'),h:'#'+c.id,k:c.nome+' '+(palavras[c.id]||''),aba:daMesa.includes(c.id)?c.id:null}))),

@@ -40,7 +40,7 @@ const GUIA = {
   },
   garagem: {
     vaga: "Vaga coberta",
-    nota: "O controle do portão fica guardado dentro do studio. Faça primeiro o cadastro na recepção, entre no studio e pegue o controle."
+    nota: "Vaga coberta do apartamento, identificada pelo número 203D, localizada no segundo subsolo da garagem, ao lado da rampa de descida. O controle remoto do portão fica dentro do Studio. Primeiro, faça seu cadastro na portaria, entre no Studio e retire o controle para acessar a garagem."
   },
 
   chegada: [
@@ -51,31 +51,31 @@ const GUIA = {
   ],
   regras: [
     "Não é permitido fumar.",
-    "Silêncio a partir das 22h, conforme a lei do silêncio.",
+    "Silêncio a partir das 22h, conforme a lei.",
     "Festas e comemorações não são permitidas.",
     "Visitas, só com autorização da anfitriã.",
     "Animais de pequeno porte são bem-vindos, desde que informados e incluídos na reserva pela plataforma."
   ],
   saida: [
-    "Apague todas as luzes e desligue o ar-condicionado.",
-    "Feche a janela e a porta.",
-    "Deixe o controle da garagem dentro do studio.",
-    "Leve o lixo até a lixeira do corredor."
+    "Apagar todas as luzes e desligar o ar-condicionado e a televisão.",
+    "Deixar o controle remoto de acesso ao portão da garagem dentro do Studio, no local onde foi encontrado.",
+    "Por gentileza, descartar o lixo na lixeira do corredor.",
+    "Verificar se todas as janelas e a porta de saída estão devidamente fechadas."
   ],
 
   /* ---------- O Studio ----------
      Cada ambiente: nome, foto, texto alternativo (para leitores de tela) e texto. */
   studio: [
     { nome: "Quarto", foto: "cama.jpg", w: 1500, h: 1000, alt: "Cama de casal com roupa de cama branca, peseira e almofada cor de terracota, sob a cabeceira de madeira com luz indireta e quadros de folhagens",
-      texto: "Cama de casal com enxoval completo. A cabeceira de madeira tem luz indireta e arandelas dos dois lados." },
+      texto: "O quarto dispõe de uma confortável cama de casal, com colchão de excelente qualidade e enxoval completo. Para uma noite de descanso ainda mais agradável, oferecemos duas opções de travesseiros: um mais macio e outro mais firme, para atender às diferentes preferências. O ambiente conta também com armário para acomodar seus pertences." },
     { nome: "Espelho", foto: "espelho.jpg", w: 1500, h: 1000, alt: "Espelho de formas orgânicas refletindo a cama iluminada pelas arandelas",
       texto: "Um espelho de corpo inteiro, de contorno orgânico, perto da cama." },
     { nome: "Área da TV", foto: "tv.jpg", w: 1400, h: 934, alt: "Smart TV presa a uma coluna, sobre o móvel branco, com o sofá escuro ao fundo",
-      texto: "A Smart TV fica entre a cama e o sofá, com Netflix e YouTube. Entre com a sua própria conta." },
+      texto: "A Smart TV está posicionada entre a cama e o sofá e possui suporte giratório, permitindo ajustar a tela para assistir confortavelmente de ambos os ambientes. Para acessar Netflix, YouTube e demais aplicativos, entre com sua própria conta." },
     { nome: "Sofá-cama", foto: "sofa-cama.jpg", w: 1400, h: 934, alt: "Sofá aberto como cama, com lençóis brancos, toalhas dobradas e manta bege",
-      texto: "Aberto, o sofá vira uma segunda cama. Roupa de cama e toalhas extras ficam no armário." },
+      texto: "O sofá se transforma em uma segunda cama, oferecendo uma opção confortável para hóspedes adicionais. O enxoval e as toalhas extras estão disponíveis no armário, para sua comodidade. Também dispomos de berço para bebês e colchão extra para acomodar um quinto hóspede, ambos mediante solicitação prévia." },
     { nome: "Cozinha", foto: "cozinha.jpg", w: 1500, h: 1000, alt: "Cozinha com armários de madeira, bancada clara, airfryer, filtro de água e geladeira de inox",
-      texto: "Cozinha completa, com geladeira, micro-ondas, airfryer, sanduicheira, liquidificador, filtro de água e máquina lava e seca." },
+      texto: "Cozinha completa e equipada para proporcionar todo o conforto e praticidade durante sua estadia. O espaço conta com geladeira, cooktop de duas bocas, micro-ondas, cafeteira elétrica, liquidificador, sanduicheira, máquina de lavar e secar roupas, ferro a vapor e tábua de passar roupa. Você também encontrará todos os utensílios necessários para preparar suas refeições, como louças, talheres, copos, xícaras, taças de vinho, panelas e demais acessórios de cozinha. Para maior comodidade, disponibilizamos sachês individuais de sal, açúcar e adoçante." },
     { nome: "Café", foto: "cafe.jpg", w: 1400, h: 934, alt: "Cafeteira Nespresso em bandeja de madeira, com cápsulas e sachês em potes de vidro e um vaso de planta",
       texto: "Na bancada, a cafeteira Nespresso, com cápsulas de cortesia." },
     { nome: "Mesa", foto: "mesa.jpg", w: 1500, h: 1000, alt: "Mesa de vidro posta para o café da manhã, com croissant, suco e taças, ao lado do sofá",
@@ -84,7 +84,7 @@ const GUIA = {
       foto2: "amenidades.jpg", alt2: "Dois frascos âmbar de shampoo e condicionador num nicho do banheiro",
       texto: "Toalhas de banho e kit de higiene completo: sabonete, papel higiênico, shampoo e condicionador." },
     { nome: "Armários", foto: "armario.jpg", w: 1100, h: 734, alt: "Interior do armário com secador de cabelo pendurado e cabides pretos no varão",
-      texto: "Cabides e secador de cabelo. As toalhas e a roupa de cama extras também ficam aqui." },
+      texto: "O Studio conta com armário de duas portas com cabides." },
     { nome: "Entrada", foto: "entrada.jpg", w: 1100, h: 1650, alt: "Porta de madeira entreaberta, com fechadura eletrônica, mostrando o studio por dentro",
       texto: "A porta tem fechadura eletrônica. A senha de acesso chega no dia da hospedagem, perto das 15h, por mensagem." }
   ],
@@ -114,17 +114,17 @@ const GUIA = {
   /* ---------- Como usar ---------- */
   uso: [
     { titulo: "Cozinha", itens: ["Geladeira, micro-ondas e airfryer", "Sanduicheira e liquidificador", "Filtro de água", "Cafeteira Nespresso, com cápsulas de cortesia"] },
-    { titulo: "Roupas", itens: ["Máquina lava e seca, na cozinha", "Ferro de passar", "Secador de cabelo, no armário", "O prédio não tem lavanderia"] },
+    { titulo: "Roupas", itens: ["Máquina lava e seca", "Tábua e ferro de passar"] },
     { titulo: "Conforto", itens: ["Ar-condicionado", "Smart TV com Netflix e YouTube: entre com a sua conta", "Wi-Fi"] },
-    { titulo: "Enxoval e higiene", itens: ["Toalhas e roupa de cama extras no armário", "Sabonete e papel higiênico", "Shampoo e condicionador"] }
+    { titulo: "Enxoval e higiene", itens: ["Toalhas e roupa de cama extras no armário", "Secador de cabelo", "Sabonete e papel higiênico", "Shampoo e condicionador"] }
   ],
-  bomSaber: "O studio não tem Alexa nem chaleira elétrica.",
+  bomSaber: "",
 
   /* ---------- Condomínio ---------- */
   condominio: [
-    ["Portaria 24 horas", "É ali que você faz o cadastro de acesso e a biometria facial."],
-    ["Loja de conveniência", "Um mercadinho 24 horas dentro do condomínio."],
-    ["Garagem", "Vaga coberta. O controle do portão fica guardado no studio."]
+    ["Portaria 24 horas", "A portaria funciona 24 horas. É lá que você realiza seu cadastro de acesso e a biometria facial. A equipe também está disponível para esclarecer dúvidas e prestar orientações sobre o condomínio e suas dependências, inclusive sobre o funcionamento da loja de conveniência."],
+    ["Loja de conveniência", "Um mercadinho 24 horas dentro do condomínio. O acesso é feito por biometria facial. O espaço funciona no sistema de autoatendimento: você escolhe os produtos e realiza o pagamento nas maquininhas disponíveis no local."],
+    ["Garagem", "Vaga coberta no segundo subsolo, ao lado da rampa de descida. O controle remoto do portão fica dentro do Studio."]
   ],
   semLazer: "O condomínio não tem academia, piscina ou área de lazer.",
 
@@ -183,6 +183,7 @@ const GUIA = {
       texto: "A orla tem bares, restaurantes e o Pontão do Lago Sul, para ver o dia acabar perto da água.", mapa: "Pontão do Lago Sul, Brasília" }
   ],
   maisPasseios: [
+    ["Bosque do Sudoeste", "Fica exatamente ao lado do studio.", "Bosque do Sudoeste, Brasília"],
     ["Parque da Cidade", "Vizinho do Sudoeste, com pistas para caminhar, correr e pedalar.", "Parque da Cidade Sarah Kubitschek, Brasília"],
     ["Ermida Dom Bosco", "Uma capela pequena à beira do lago, com a cidade do outro lado.", "Ermida Dom Bosco, Brasília"]
   ],
