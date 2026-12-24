@@ -129,6 +129,10 @@ section{position:relative}
 .comodo h3{margin:10px 0 14px;font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:300}
 .comodo p{max-width:30em}
 .comodo .detalhe{margin-top:26px;aspect-ratio:2/3;max-width:200px;overflow:hidden}
+.comodo .detalhe.livre{aspect-ratio:auto;max-width:320px}
+.comodo .detalhe.livre img{mix-blend-mode:multiply;height:auto}
+.comodo .txt p+p{margin-top:.7em}
+.discreto{font-style:italic;color:var(--suave)}
 .comodo.vertical>figure{aspect-ratio:2/3;max-height:82vh}
 @media (min-width:900px){
   .comodo{grid-template-columns:repeat(12,1fr);column-gap:28px;align-items:end}
@@ -460,7 +464,7 @@ dialog::backdrop{background:rgba(20,22,18,.5)}
       <div class="bloco" id="garagem">
         <div><h3>Garagem</h3></div>
         <div><p class="dado" id="garagem-vaga"></p><p class="nota" id="garagem-nota"></p>
-          <figure class="foto-info"><img src="fotos/garagem.jpg" srcset="fotos/garagem-m.jpg 1200w, fotos/garagem.jpg 2400w" sizes="(min-width:900px) 58vw, 100vw" alt="Garagem coberta do condomínio, com pilares brancos e faixas amarelas" loading="lazy" width="2400" height="1600"><figcaption>A garagem coberta do condomínio.</figcaption></figure></div>
+          <figure class="foto-info"><img src="fotos/garagem.jpg" srcset="fotos/garagem-m.jpg 1200w, fotos/garagem.jpg 2400w" sizes="(min-width:900px) 58vw, 100vw" alt="Garagem coberta do condomínio, onde fica a vaga do apartamento, com pilares brancos e faixas amarelas" loading="lazy" width="2400" height="1600"><figcaption>A vaga de garagem coberta do apartamento está localizada no segundo subsolo, ao lado da rampa, e é identificada pelo número 203D.</figcaption></figure></div>
       </div>
       <div class="bloco" id="regras">
         <div><h3>Regras da casa</h3></div>
@@ -674,12 +678,13 @@ $('#poente-lista').innerHTML=G.poente.map(([n,q])=>`<li><a class="link" href="${
 
 /* o studio */
 const mf=f=>'fotos/'+f.replace('.jpg','-m.jpg');
+const par=t=>t.split('\n').map(x=>`<p>${esc(x).replace('mediante solicitação prévia','<span class="discreto">mediante solicitação prévia</span>')}</p>`).join('');
 $('#comodos-nav').innerHTML=G.studio.map((c,i)=>`<a href="#ambiente-${i+1}">${esc(c.nome)}</a>`).join('')+(G.galeria?'<a href="#galeria-studio">Em detalhes</a>':'');
 $('#comodos').innerHTML=G.studio.map((c,i)=>{
   const vert=c.h>c.w, estreito=!vert&&c.w<1200;
   return `<article class="comodo${vert?' vertical':''}${estreito?' estreito':''}" id="ambiente-${i+1}">
   <figure><img src="fotos/${c.foto}" srcset="${mf(c.foto)} 1200w, fotos/${c.foto} 2400w" sizes="(min-width:900px) 66vw, 100vw" alt="${esc(c.alt)}" loading="lazy" width="${c.h>c.w?1600:2400}" height="${c.h>c.w?2400:1600}"></figure>
-  <div class="txt"><span class="num">${String(i+1).padStart(2,'0')} de ${String(G.studio.length).padStart(2,'0')}</span><h3>${esc(c.nome)}</h3><p>${esc(c.texto)}</p>${c.foto2?`<figure class="detalhe"><img src="${mf(c.foto2)}" alt="${esc(c.alt2)}" loading="lazy" width="900" height="1350"></figure>`:''}</div>
+  <div class="txt"><span class="num">${String(i+1).padStart(2,'0')} de ${String(G.studio.length).padStart(2,'0')}</span><h3>${esc(c.nome).replace(/ \/ /g,' /<wbr> ')}</h3>${par(c.texto)}${c.foto2?`<figure class="detalhe${c.livre2?' livre':''}"><img src="${mf(c.foto2)}" alt="${esc(c.alt2)}" loading="lazy" width="${c.livre2?1176:900}" height="${c.livre2?1010:1350}"></figure>`:''}</div>
   </article>`}).join('');
 
 
@@ -747,11 +752,14 @@ const ix=[
   {t:'Lixo',d:'Por gentileza, descarte o lixo na lixeira do corredor.',h:'#saida',k:'lixo lixeira'},
   ...G.uso.map(g=>({t:g.titulo,d:g.itens.join(', '),h:'#comodidades',k:'comodidades itens equipamentos'})),
   {t:'Cafeteira Nespresso',d:'Na bancada da cozinha, com cápsulas de cortesia.',h:'#ambiente-6',k:'cafe cafeteira nespresso capsula'},
+  {t:'Cafeteira elétrica',d:'Cafeteira convencional, para café em pó, na cozinha.',h:'#ambiente-5',k:'cafe cafeteira eletrica po coado'},
+  {t:'Berço e colchão extra',d:'Berço para bebês e colchão extra, mediante solicitação prévia.',h:'#ambiente-4',k:'berco bebe crianca colchao extra quinto hospede'},
+  {t:'Tomadas',d:'Mesa multiuso com tomadas de fácil acesso.',h:'#ambiente-7',k:'tomada carregador trabalhar notebook mesa'},
   {t:'Ar-condicionado',d:'O studio tem ar-condicionado. Desligue antes de sair.',h:'#comodidades',k:'ar ar-condicionado clima calor frio'},
   {t:'TV, Netflix e YouTube',d:'Smart TV: entre com a sua própria conta.',h:'#ambiente-3',k:'tv televisao netflix youtube streaming'},
-  {t:'Toalhas e roupa de cama',d:'Toalhas e roupa de cama extras ficam no armário.',h:'#ambiente-9',k:'toalha toalhas lencol roupa de cama enxoval cobertor travesseiro'},
+  {t:'Toalhas e roupa de cama',d:'Toalhas e roupa de cama extras ficam no armário.',h:'#ambiente-4',k:'toalha toalhas lencol roupa de cama enxoval cobertor travesseiro'},
   {t:'Lavar roupa',d:'Máquina lava e seca, tábua e ferro de passar.',h:'#comodidades',k:'lavar roupa maquina lava seca ferro tabua passar'},
-  {t:'Secador de cabelo',d:'Faz parte do enxoval e higiene.',h:'#comodidades',k:'secador cabelo'},
+  {t:'Secador de cabelo',d:'Disponível no banheiro.',h:'#ambiente-8',k:'secador cabelo'},
   {t:'Shampoo, sabonete e higiene',d:'Kit de higiene completo no banheiro.',h:'#ambiente-8',k:'shampoo condicionador sabonete papel higienico banheiro'},
   ...G.studio.map((c,i)=>({t:c.nome,d:c.texto,h:'#ambiente-'+(i+1),k:'studio ambiente'})),
   {t:'Loja de conveniência',d:'Mercadinho 24 horas dentro do condomínio, com autoatendimento.',h:'#conveniencia',k:'loja conveniencia mercadinho mercado bebida agua cerveja lanche 24 horas comprar'},

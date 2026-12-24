@@ -70,7 +70,7 @@ let n=0;const rod=()=>`<div class="rodape"><span>Guia do Studio Villa Verde</spa
 const lugar=([nm,e,d])=>`<div class="lugar"><b>${esc(nm)}</b><span>${esc([e,d].filter(Boolean).join('. ').replace(/\.\./g,'.'))}</span></div>`;
 const cat=id=>G.bairro.find(c=>c.id==id);
 const bloco=id=>`<h3>${esc(cat(id).nome)}</h3>${cat(id).lugares.map(lugar).join('')}`;
-const amb=(a,b)=>G.studio.slice(a,b).map(c=>`<figure><img src="fotos/${c.foto.replace('.jpg','-m.jpg')}" alt=""><b>${esc(c.nome)}</b><span>${esc(c.texto)}</span></figure>`).join('');
+const amb=(a,b)=>G.studio.slice(a,b).map(c=>`<figure><img src="fotos/${c.foto.replace('.jpg','-m.jpg')}" alt=""><b>${esc(c.nome)}</b><span>${esc(c.texto).replace(/\n/g,'<br>')}</span>${c.livre2?`<img src="fotos/${c.foto2}" alt="" style="height:30mm;width:auto;object-fit:contain;mix-blend-mode:multiply;margin-top:2mm">`:''}</figure>`).join('');
 document.getElementById('doc').innerHTML=`
 <section class="folha capa"><img src="fotos/capa-m.jpg" alt=""><div class="t"><p class="r">Sudoeste, Brasília</p><h1>Studio<br><i>Villa Verde</i></h1><p>Guia do hóspede: o studio, a chegada, o bairro e a cidade.</p></div></section>
 
@@ -90,7 +90,7 @@ document.getElementById('doc').innerHTML=`
 ${rod()}</section>
 
 <section class="folha"><h2>Chegando</h2><div class="amb">${[['portaria','A entrada do condomínio, onde fica a recepção.'],['quadra','A placa da Quadra Mista 6, no Sudoeste.']].map(([f,t])=>`<figure><img src="fotos/${f}-m.jpg" alt="" style="height:50mm"><span style="font-size:11.5pt;color:var(--texto)">${t}</span></figure>`).join('')}</div>
-<figure style="margin-top:6mm"><img src="fotos/garagem-m.jpg" alt="" style="width:100%;height:62mm;object-fit:cover"><span style="display:block;margin-top:2mm;font-size:11.5pt">A garagem coberta do condomínio.</span></figure>
+<figure style="margin-top:6mm"><img src="fotos/garagem-m.jpg" alt="" style="width:100%;height:62mm;object-fit:cover"><span style="display:block;margin-top:2mm;font-size:11.5pt">A vaga de garagem coberta do apartamento está localizada no segundo subsolo, ao lado da rampa, e é identificada pelo número 203D.</span></figure>
 <div style="display:grid;grid-template-columns:7fr 5fr;gap:7mm;margin-top:8mm;align-items:start"><img src="fotos/conveniencia-m.jpg" alt="" style="width:100%;height:58mm;object-fit:cover"><div><p class="rot">Dentro do condomínio</p><h3 style="font-size:22pt;margin:1mm 0 3mm">Loja de conveniência</h3><p style="font:400 14pt/1.3 'Cormorant Garamond',serif">Um mercadinho 24 horas dentro do condomínio.</p><p style="margin-top:2mm">O acesso é feito por biometria facial. O espaço funciona no sistema de autoatendimento: você escolhe os produtos e realiza o pagamento nas maquininhas disponíveis no local.</p></div></div>${rod()}</section>
 
 <section class="folha"><h2>O Studio</h2><div class="amb">${amb(0,4)}</div>${rod()}</section>

@@ -27,7 +27,7 @@ const GUIA = {
   /* ---------- Informações essenciais ---------- */
   checkin: "15h",
   checkout: "12h",
-  flexivel: "Check-in antecipado e late check-out dependem de disponibilidade. Peça com antecedência pelo chat da plataforma. O valor é R$ 30.",
+  flexivel: "Check-in antecipado e late check-out dependem de disponibilidade. Solicite com antecedência pelo chat da plataforma. O custo é de R$ 30,00.",
 
   endereco: {
     linhas: "QMSW 06, Lote 02",
@@ -39,8 +39,8 @@ const GUIA = {
     nota: "Por segurança, a senha não aparece neste guia. Se ainda não a recebeu, peça pelo chat da plataforma."
   },
   garagem: {
-    vaga: "Vaga coberta",
-    nota: "Vaga coberta do apartamento, identificada pelo número 203D, localizada no segundo subsolo da garagem, ao lado da rampa de descida. O controle remoto do portão fica dentro do Studio. Primeiro, faça seu cadastro na portaria, entre no Studio e retire o controle para acessar a garagem."
+    vaga: "Vaga coberta 203D",
+    nota: "A vaga de garagem coberta do apartamento está localizada no segundo subsolo, ao lado da rampa, e é identificada pelo número 203D. O controle remoto do portão fica dentro do Studio. Primeiro, faça seu cadastro na portaria, entre no Studio e retire o controle para acessar a garagem."
   },
 
   chegada: [
@@ -72,21 +72,20 @@ const GUIA = {
       texto: "Um espelho de corpo inteiro, de contorno orgânico, perto da cama." },
     { nome: "Área da TV", foto: "tv.jpg", w: 1400, h: 934, alt: "Smart TV presa a uma coluna, sobre o móvel branco, com o sofá escuro ao fundo",
       texto: "A Smart TV está posicionada entre a cama e o sofá e possui suporte giratório, permitindo ajustar a tela para assistir confortavelmente de ambos os ambientes. Para acessar Netflix, YouTube e demais aplicativos, entre com sua própria conta." },
-    { nome: "Sofá-cama", foto: "sofa-cama.jpg", w: 1400, h: 934, alt: "Sofá aberto como cama, com lençóis brancos, toalhas dobradas e manta bege",
-      texto: "O sofá se transforma em uma segunda cama, oferecendo uma opção confortável para hóspedes adicionais. O enxoval e as toalhas extras estão disponíveis no armário, para sua comodidade. Também dispomos de berço para bebês e colchão extra para acomodar um quinto hóspede, ambos mediante solicitação prévia." },
+    { nome: "Sofá-cama / Berço / Colchão extra", foto: "sofa-cama.jpg", w: 1400, h: 934, alt: "Sofá aberto como cama, com lençóis brancos, toalhas dobradas e manta bege",
+      texto: "O sofá se transforma em uma segunda cama, oferecendo uma opção confortável para hóspedes adicionais. O enxoval e as toalhas extras estão disponíveis no armário para sua comodidade.\nTambém disponibilizamos um berço para bebês e um colchão extra para acomodar um quinto hóspede, ambos mediante solicitação prévia.",
+      foto2: "berco.jpg", livre2: true, alt2: "Berço portátil cinza com tela de proteção, disponível mediante solicitação" },
     { nome: "Cozinha", foto: "cozinha.jpg", w: 1500, h: 1000, alt: "Cozinha com armários de madeira, bancada clara, airfryer, filtro de água e geladeira de inox",
-      texto: "Cozinha completa e equipada para proporcionar todo o conforto e praticidade durante sua estadia. O espaço conta com geladeira, cooktop de duas bocas, micro-ondas, cafeteira elétrica, liquidificador, sanduicheira, máquina de lavar e secar roupas, ferro a vapor e tábua de passar roupa. Você também encontrará todos os utensílios necessários para preparar suas refeições, como louças, talheres, copos, xícaras, taças de vinho, panelas e demais acessórios de cozinha. Para maior comodidade, disponibilizamos sachês individuais de sal, açúcar e adoçante." },
+      texto: "Cozinha completa e equipada para proporcionar todo o conforto e praticidade durante sua estadia. \nO espaço conta com geladeira, micro-ondas, air fryer, sanduicheira, liquidificador, filtro de água gelada, cafeteira elétrica e fogão cooktop de duas bocas, além de máquina de lavar e secar roupas, ferro a vapor e tábua de passar roupa.\nCafeteira Nespresso com cápsulas de cortesia.\n Você também encontrará todos os utensílios necessários para preparar suas refeições, como louças, talheres, copos, xícaras, taças de vinho, panelas e demais acessórios de cozinha.\nPara maior comodidade, disponibilizamos sachês individuais de sal, açúcar e adoçante." },
     { nome: "Café", foto: "cafe.jpg", w: 1400, h: 934, alt: "Cafeteira Nespresso em bandeja de madeira, com cápsulas e sachês em potes de vidro e um vaso de planta",
       texto: "Na bancada, a cafeteira Nespresso, com cápsulas de cortesia." },
-    { nome: "Mesa", foto: "mesa.jpg", w: 1500, h: 1000, alt: "Mesa de vidro posta para o café da manhã, com croissant, suco e taças, ao lado do sofá",
-      texto: "Mesa de vidro junto à cozinha, para as refeições ou para trabalhar." },
+    { nome: "Mesa multiuso", foto: "mesa.jpg", w: 1500, h: 1000, alt: "Mesa de vidro posta para o café da manhã, com croissant, suco e taças, ao lado do sofá",
+      texto: "Um espaço confortável para suas refeições ou para trabalhar, com tomadas de fácil acesso para conectar seus dispositivos." },
     { nome: "Banheiro", foto: "banheiro.jpg", w: 1400, h: 934, alt: "Pia de mármore claro com saboneteira, toalhas brancas dobradas e papel higiênico na prateleira de baixo",
       foto2: "amenidades.jpg", alt2: "Dois frascos âmbar de shampoo e condicionador num nicho do banheiro",
-      texto: "Toalhas de banho e kit de higiene completo: sabonete, papel higiênico, shampoo e condicionador." },
-    { nome: "Armários", foto: "armario.jpg", w: 1100, h: 734, alt: "Interior do armário com secador de cabelo pendurado e cabides pretos no varão",
-      texto: "O Studio conta com armário de duas portas com cabides." },
+      texto: "Toalhas e kit de higiene completo, incluindo sabonete, papel higiênico, shampoo e condicionador.\nSecador de cabelo disponível." },
     { nome: "Entrada", foto: "entrada.jpg", w: 1100, h: 1650, alt: "Porta de madeira entreaberta, com fechadura eletrônica, mostrando o studio por dentro",
-      texto: "A porta tem fechadura eletrônica. A senha de acesso chega no dia da hospedagem, perto das 15h, por mensagem." }
+      texto: "A porta possui fechadura eletrônica. A senha de acesso será disponibilizada por mensagem no dia da hospedagem, por volta das 15h." }
   ],
 
   /* ---------- Galeria do studio: fotos em fotos/galeria (gNN.jpg grande, gNN-p.jpg leve) ----------
@@ -113,7 +112,7 @@ const GUIA = {
 
   /* ---------- Como usar ---------- */
   uso: [
-    { titulo: "Cozinha", itens: ["Geladeira, micro-ondas e airfryer", "Sanduicheira e liquidificador", "Filtro de água", "Cafeteira Nespresso, com cápsulas de cortesia"] },
+    { titulo: "Cozinha", itens: ["Geladeira, micro-ondas, air fryer, sanduicheira, liquidificador, filtro de água gelada, cafeteira elétrica e fogão cooktop de duas bocas.", "Cafeteira Nespresso com cápsulas de cortesia."] },
     { titulo: "Roupas", itens: ["Máquina lava e seca", "Tábua e ferro de passar"] },
     { titulo: "Conforto", itens: ["Ar-condicionado", "Smart TV com Netflix e YouTube: entre com a sua conta", "Wi-Fi"] },
     { titulo: "Enxoval e higiene", itens: ["Toalhas e roupa de cama extras no armário", "Secador de cabelo", "Sabonete e papel higiênico", "Shampoo e condicionador"] }
@@ -124,7 +123,7 @@ const GUIA = {
   condominio: [
     ["Portaria 24 horas", "A portaria funciona 24 horas. É lá que você realiza seu cadastro de acesso e a biometria facial. A equipe também está disponível para esclarecer dúvidas e prestar orientações sobre o condomínio e suas dependências, inclusive sobre o funcionamento da loja de conveniência."],
     ["Loja de conveniência", "Um mercadinho 24 horas dentro do condomínio. O acesso é feito por biometria facial. O espaço funciona no sistema de autoatendimento: você escolhe os produtos e realiza o pagamento nas maquininhas disponíveis no local."],
-    ["Garagem", "Vaga coberta no segundo subsolo, ao lado da rampa de descida. O controle remoto do portão fica dentro do Studio."]
+    ["Garagem", "A vaga de garagem coberta do apartamento está localizada no segundo subsolo, ao lado da rampa, e é identificada pelo número 203D. O controle remoto do portão fica dentro do Studio."]
   ],
   semLazer: "O condomínio não tem academia, piscina ou área de lazer.",
 
@@ -139,6 +138,7 @@ const GUIA = {
       ["Drogaria Brasil", "CLSW 302", "Farmácia.", "Drogaria Brasil CLSW 302 Sudoeste Brasília"] ] },
     { id: "cafes", nome: "Cafés e padarias", lugares: [
       ["Pães e Vinhos Padaria", "CLSW 103", "Padaria.", "Pães e Vinhos Padaria CLSW 103 Sudoeste Brasília"],
+      ["Pão Dourado", "CLSW 302", "Padaria e confeitaria.", "Pão Dourado CLSW 302 Sudoeste Brasília"],
       ["Casa de Biscoitos Mineiros", "", "Café, biscoitos e quitandas.", "Casa de Biscoitos Mineiros Sudoeste Brasília"],
       ["Café e um Chêro", "", "Cafeteria.", "Café e um Chêro Sudoeste Brasília"],
       ["Studio Grão Coffee Roasters", "", "Cafés especiais.", "Studio Grão Coffee Roasters Sudoeste Brasília"] ] },
